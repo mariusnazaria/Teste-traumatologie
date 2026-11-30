@@ -59,6 +59,26 @@
     }
   }
 
+
+  :root[data-theme="night"] {
+    --bg: #07080a;
+    --bg-elevated: #111317;
+    --bg-elevated-2: #191c21;
+    --border: #23272d;
+    --text: #b9bfc7;
+    --text-dim: #77808a;
+    --accent: #5b9672;
+    --accent-hover: #6aa781;
+    --accent-text: #0a1a11;
+    --wrong: #b46b6b;
+    --wrong-bg: #261a1a;
+    --correct-bg: #15251c;
+    color-scheme: dark;
+  }
+  :root[data-theme="night"] img, :root[data-theme="night"] svg { filter: brightness(0.88); }
+  header.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .theme-btn { flex: 0 0 auto; border: 1.5px solid var(--border); background: var(--bg-elevated); color: var(--text); border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 0.85rem; cursor: pointer; white-space: nowrap; }
+
   * { box-sizing: border-box; }
 
   html, body {
@@ -570,6 +590,7 @@
       <h1 id="page-title">Teste Chirurgie</h1>
       <div class="sub" id="page-sub">Alege o colecție de întrebări</div>
     </div>
+    <button class="theme-btn" id="btn-theme" type="button" aria-label="Schimbă tema"></button>
   </header>
 
   <!-- HOME SCREEN -->
@@ -1491,6 +1512,30 @@ document.getElementById("btn-check").addEventListener("click", () => {
 // ---------------------------------------------------------------------
 renderHome();
 showScreen("home");
+
+// MOD NOAPTE / ZI
+(function () {
+  const KEY = "quiz-theme-v1";
+  const modes = ["night", "dark", "light"];
+  const label = { night: "🌙 Noapte", dark: "◐ Întunecat", light: "☀️ Zi" };
+  const bar = { night: "#07080a", dark: "#23262a", light: "#f4f5f4" };
+  let m = "night";
+  try { const s = localStorage.getItem(KEY); if (modes.indexOf(s) >= 0) m = s; } catch (e) {}
+  function apply() {
+    document.documentElement.setAttribute("data-theme", m);
+    const b = document.getElementById("btn-theme"); if (b) b.textContent = label[m];
+    let t = document.querySelector('meta[name="theme-color"]');
+    if (!t) { t = document.createElement("meta"); t.name = "theme-color"; document.head.appendChild(t); }
+    t.content = bar[m];
+  }
+  apply();
+  const b = document.getElementById("btn-theme");
+  if (b) b.addEventListener("click", () => {
+    m = modes[(modes.indexOf(m) + 1) % modes.length];
+    try { localStorage.setItem(KEY, m); } catch (e) {}
+    apply();
+  });
+})();
 </script>
 
 </body>
