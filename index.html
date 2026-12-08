@@ -422,6 +422,21 @@ add('Rezumat: drumul complet al artritei reumatoide','Recapitulez lanțul fără
 nodes.map(([x,y],i)=>({g:sArr(i)+P(icons[i],.15)+T(x,y+58,labs[i],{s:20,b1:1,c:cols[i]}),c:`Pasul ${i+1}: ${labs[i].join(' ')}.`.replace('MMP →','MMP (metaloproteinaze) →').replace('RANKL →','RANKL (ligandul receptorului activator al NF-κB) →').replace('ACPA și RF','ACPA (anticorpi anti-proteine citrulinate) și RF (factor reumatoid)')})));
 
 
+/* 20 Întrebări */
+const QZ=[['Fumatul afectează plămânii. De ce crește','riscul unei boli a articulațiilor?'],
+['Factorul reumatoid (RF) este cauza','artritei reumatoide?'],
+['Cine distruge efectiv osul în AR:','panusul sau osteoclastul?'],
+['De ce pacientul cu AR are CRP crescută și anemie,','deși boala este „a articulațiilor”?'],
+['Ce infecție trebuie exclusă înainte','de tratamentul cu anti-TNF?']];
+const QA=['Fumul induce citrulinarea proteinelor în plămân (enzimele PADI); la purtătorii HLA-DR4 apar ACPA (anticorpi anti-peptide citrulinate) cu ani înaintea artritei.',
+'Nu. RF este o consecință a răspunsului imun: lipsește în AR seronegativă și apare și în alte boli. ACPA sunt mult mai specifici.',
+'Osteoclastul. Panusul doar furnizează semnalul: RANKL din fibroblaștii sinoviali și limfocitele T, împreună cu TNF-α și IL-1.',
+'Din cauza IL-6 (interleukina 6): ficatul produce CRP (proteina C reactivă) și hepcidină, care blochează fierul în macrofage – anemia bolii cronice.',
+'Tuberculoza: TNF-α menține granulomul tuberculos, iar blocarea lui poate reactiva o infecție latentă.'];
+add('Întrebări de verificare','Răspunsuri: '+QA.map((a,k)=>`${k+1}) ${a}`).join(' '),'',
+QZ.map((l,k)=>{const y=40+k*130;return {g:P(`<rect x="60" y="${y}" width="1480" height="112" rx="4" fill="#FFFFFF" stroke="#D3D9E2" stroke-width="1.5"/><rect x="60" y="${y}" width="112" height="112" rx="4" fill="#04256A"/>`+T(116,y+74,String(k+1),{s:52,w:700,c:'#fff'})+T(210,y+48,l,{s:34,a:'start',w:500}),0,'fade'),
+c:`Întrebarea ${k+1}: ${l.join(' ')}`}}));
+
 const M=(i,groups,caps)=>{const sc=S[i];sc.steps=groups.map((g,k)=>({g:g.map((j,n)=>`<g class="fade" style="animation-delay:${n*.9}s">${sc.steps[j].g}</g>`).join(''),c:caps[k]}))};
 M(1,[[0,1,2],[3,4,5]],['Predispoziția genetică: HLA-DR1 și HLA-DR4 (antigene leucocitare umane de clasa II). Alela DRB1*0401 dă forma severă, erozivă; combinația DRB1*0401/0404 – sindromul Felty.','Genele nu ajung: la gemenii monozigoți concordanța este doar 12–15% (în populație 1%). Hormonii contează: femei : bărbați = 2–3 : 1; sarcina ameliorează boala, postpartum apare puseul.']);
 M(2,[[0,1],[2,3,4]],['Boala începe pe mucoase: fumatul citrulinează proteinele în plămân → ACPA (anticorpi anti-proteine citrulinate); P. gingivalis produce PAD (peptidil-arginin-deiminază) → citrulinare aberantă în gingie.','Alți declanșatori: microbiota intestinală (asociată cu ACPA), virusurile EBV (Epstein-Barr) și parvovirus B19, autoantigene – colagen tip II, proteoglicani, hsp60 (proteina de șoc termic 60).']);
