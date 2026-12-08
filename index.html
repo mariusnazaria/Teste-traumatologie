@@ -26,9 +26,10 @@ h1{margin:2px 0 0;font:700 clamp(22px,3.2vw,38px)/1.08 'Source Serif 4',Georgia,
 .ctr{font-size:14px;color:var(--mut);white-space:nowrap}
 .stage{position:relative;width:100vw;height:100vh;height:100dvh;background:#FBFAF7;overflow:hidden;cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column}
 .art{position:relative;flex:1 1 auto;min-height:0;display:flex}
-.capbox{flex:none;background:#FFFFFF;border-top:1px solid #E4DED2;padding:clamp(8px,1.4vh,16px) clamp(14px,4vw,64px) clamp(12px,2vh,22px);color:#18202C;max-height:34vh;overflow:auto}
+.capbox{display:none!important;flex:none;background:#FFFFFF;border-top:1px solid #E4DED2;padding:clamp(8px,1.4vh,16px) clamp(14px,4vw,64px) clamp(12px,2vh,22px);color:#18202C;max-height:34vh;overflow:auto}
 .capt{margin:0 0 4px;font-size:clamp(13px,1.2vw,17px);color:#B3261E;display:flex;gap:14px;flex-wrap:wrap}.capt span{color:#566070}
 .rot{display:none;position:absolute;top:12px;left:0;right:0;margin:0;text-align:center;font-size:15px;color:#566070}@media (orientation:portrait) and (max-width:700px){.rot{display:block}}
+.ex{font-family:'Source Sans 3',Arial,sans-serif;color:#18202C;height:100%;display:flex;flex-direction:column;justify-content:center}.ex h3{margin:0 0 4px;font-size:22px;color:#B3261E;font-weight:700}.ex h3 span{color:#566070;font-weight:500;margin-left:14px}.ex p{margin:0;font-size:30px;line-height:1.25}
 .st{transition:opacity .6s}.st.old{opacity:.7}
 .nxt{position:absolute;right:2vw;top:50%;transform:translateY(-50%);width:clamp(56px,7vw,110px);height:clamp(56px,7vw,110px);border-radius:50%;border:2px solid rgba(24,50,79,.25);background:rgba(24,50,79,.08);color:rgba(24,50,79,.45);font:300 clamp(40px,5vw,80px)/1 Arial,sans-serif;cursor:pointer;opacity:.55;transition:opacity .2s}
 .nxt:hover,.nxt:focus-visible{opacity:1;outline:none}
@@ -51,7 +52,7 @@ h1{margin:2px 0 0;font:700 clamp(22px,3.2vw,38px)/1.08 'Source Serif 4',Georgia,
 @media(max-width:600px){.ctl button{flex:1 1 40%}.top{flex-direction:column;align-items:flex-start}}
 </style>
 <div class="stage" id="stage" role="button" aria-label="Pasul următor (partea stângă: înapoi)">
-<div class="art"><svg id="sv" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Planșa animată a scenei curente"></svg>
+<div class="art"><svg id="sv" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Planșa animată a scenei curente"></svg>
 <button class="nxt" id="bOver" aria-label="Următorul pas">›</button><p class="rot">↻ Rotește telefonul orizontal pentru planșa mare</p></div>
 <div class="capbox"><p class="capt"><b id="ttl2"></b><span id="ctr2"></span></p><p class="cap" id="cap" aria-live="polite"></p></div>
 <div class="thin"><i id="pg2"></i></div>
@@ -405,6 +406,16 @@ const sArr=i=>{if(i===0)return '';const [a,b]=nodes[i-1],[c,d]=nodes[i];if(b===d
 add('Rezumat: drumul complet al artritei reumatoide','Recapitulez lanțul fără întrerupere: teren + trigger → citrulinare → limfocit T → limfocit B și autoanticorpi → citokine → panus → cartilaj și os → boala. Oprirea oricărei verigi încetinește distrucția.','',
 nodes.map(([x,y],i)=>({g:sArr(i)+P(icons[i],.15)+T(x,y+58,labs[i],{s:20,b1:1,c:cols[i]}),c:`Pasul ${i+1}: ${labs[i].join(' ')}.`.replace('MMP →','MMP (metaloproteinaze) →').replace('RANKL →','RANKL (ligandul receptorului activator al NF-κB) →').replace('ACPA și RF','ACPA (anticorpi anti-proteine citrulinate) și RF (factor reumatoid)')})));
 
+
+const M=(i,groups,caps)=>{const sc=S[i];sc.steps=groups.map((g,k)=>({g:g.map((j,n)=>`<g class="fade" style="animation-delay:${n*.9}s">${sc.steps[j].g}</g>`).join(''),c:caps[k]}))};
+M(1,[[0,1,2],[3,4,5]],['Predispoziția genetică: HLA-DR1 și HLA-DR4 (antigene leucocitare umane de clasa II). Alela DRB1*0401 dă forma severă, erozivă; combinația DRB1*0401/0404 – sindromul Felty.','Genele nu ajung: la gemenii monozigoți concordanța este doar 12–15% (în populație 1%). Hormonii contează: femei : bărbați = 2–3 : 1; sarcina ameliorează boala, postpartum apare puseul.']);
+M(2,[[0,1],[2,3,4]],['Boala începe pe mucoase: fumatul citrulinează proteinele în plămân → ACPA (anticorpi anti-proteine citrulinate); P. gingivalis produce PAD (peptidil-arginin-deiminază) → citrulinare aberantă în gingie.','Alți declanșatori: microbiota intestinală (asociată cu ACPA), virusurile EBV (Epstein-Barr) și parvovirus B19, autoantigene – colagen tip II, proteoglicani, hsp60 (proteina de șoc termic 60).']);
+M(3,[[0,1],[2,3]],['Enzimele PADI2 și PADI4 (peptidil-arginin-deiminaze) atacă arginina (Arg) din proteinele proprii.','Arginina devine citrulină (Cit): sarcina pozitivă dispare, proteina își schimbă forma și devine neoantigen – sistemul imun o vede ca străină.']);
+M(4,[[0,1],[2,3]],['Celula dendritică – APC (celulă prezentatoare de antigen) – captează proteina citrulinată și o duce în ganglionul limfatic.','Semnalul 1: HLA-DR4 prezintă peptidul citrulinat receptorului TCR (receptorul celulei T). Semnalul 2: costimularea CD80/86 – CD28. Limfocitul T CD4+ (T helper) se activează.']);
+M(5,[[0,1],[2,3,4]],['Limfocitul T CD4+ activat se multiplică (expansiune clonală) și scapă de sub controlul supresor – toleranța față de proteinele proprii se pierde.','Limfocitul T ajută limfocitul B, care devine plasmocit și secretă ACPA (anticorpi anti-proteine citrulinate: IgG, IgM, IgA), RF (factor reumatoid – IgM anti-Fc al IgG) și anti-CarP (anticorpi anti-proteine carbamilate).']);
+M(6,[[0,1,2,3]],['Faza preclinică: ACPA (anticorpi anti-proteine citrulinate) cresc cu ani înainte de debut, fără simptome. Se formează întâi pe mucoase, apoi în sinovială; artrita apare abia mai târziu.']);
+M(7,[[0,1],[2,3]],['TNF-α (factorul de necroză tumorală alfa) și IL-1 (interleukina 1) activează endoteliul; limfocitele T, B și monocitele trec din vas în membrana sinovială, unde monocitele devin macrofage.','VEGF (factorul de creștere endotelial vascular), TNF-α, IL-1 și IL-8 (interleukina 8) formează vase noi, care aduc tot mai multe celule: infiltratul inflamator crește.']);
+const PANEL=`<rect x="24" y="708" width="1552" height="186" rx="20" fill="#FFFFFF" stroke="#E4DED2" stroke-width="2"/><foreignObject x="56" y="712" width="1488" height="178"><div xmlns="http://www.w3.org/1999/xhtml" class="ex" id="ex"><h3 id="exT"></h3><p id="exP"></p></div></foreignObject>`;
 /* ---------- motor ---------- */
 const sv=document.getElementById('sv'),cap=document.getElementById('cap'),ttl=document.getElementById('ttl'),eb=document.getElementById('eb'),ctr=document.getElementById('ctr'),pg=document.getElementById('pg'),notes=document.getElementById('notes'),toc=document.getElementById('toc');
 const total=S.reduce((a,s)=>a+s.steps.length,0);
@@ -413,10 +424,10 @@ const vis=i=>{if(i>k)return false;for(let j=i+1;j<=k;j++)if(S[si].steps[j].clear
 const smil=g=>g.querySelectorAll('animateMotion,set').forEach(a=>{const d=+(a.dataset.d||0);setTimeout(()=>{try{a.beginElement()}catch(e){}},d)});
 const show=()=>{const gs=sv.querySelectorAll('g.st');gs.forEach((g,i)=>{const v=vis(i),was=g.dataset.on==='1';g.style.display=v?'':'none';g.dataset.on=v?'1':'0';if(v&&!was)smil(g)});
  let last=-1;gs.forEach((g,i)=>{if(g.dataset.on==='1')last=i});gs.forEach((g,i)=>g.classList.toggle('old',g.dataset.on==='1'&&i<last));
- const sc=S[si];cap.textContent=sc.steps[k].c;document.getElementById('ttl2').textContent=`${si+1}. ${sc.t}`;document.getElementById('ctr2').textContent=`pasul ${k+1} din ${sc.steps.length}`;ttl.textContent=sc.t;eb.textContent=`Scena ${si+1} din ${S.length}`;ctr.textContent=`pasul ${k+1} / ${sc.steps.length}`;notes.textContent=sc.n;
+ const sc=S[si];cap.textContent=sc.steps[k].c;{const ex=document.getElementById('ex');if(ex){document.getElementById('exT').innerHTML='';document.getElementById('exT').append(`${si+1}. ${sc.t}`);const sp=document.createElement('span');sp.textContent=`pasul ${k+1} din ${sc.steps.length}`;document.getElementById('exT').append(sp);document.getElementById('exP').textContent=sc.steps[k].c;ex.classList.remove('fade');void ex.offsetWidth;ex.classList.add('fade')}}document.getElementById('ttl2').textContent=`${si+1}. ${sc.t}`;document.getElementById('ctr2').textContent=`pasul ${k+1} din ${sc.steps.length}`;ttl.textContent=sc.t;eb.textContent=`Scena ${si+1} din ${S.length}`;ctr.textContent=`pasul ${k+1} / ${sc.steps.length}`;notes.textContent=sc.n;
  const done=S.slice(0,si).reduce((a,s)=>a+s.steps.length,0)+k+1;pg.style.width=(done/total*100)+'%';document.getElementById('pg2').style.width=pg.style.width;
  toc.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===si))};
-const render=()=>{sv.innerHTML=(S[si].bg||'')+S[si].steps.map((s,i)=>`<g class="st" data-on="0" style="display:none">${s.g}</g>`).join('');show();try{location.hash='scena-'+(si+1)}catch(e){}};
+const render=()=>{sv.innerHTML=(S[si].bg||'')+PANEL+S[si].steps.map((s,i)=>`<g class="st" data-on="0" style="display:none">${s.g}</g>`).join('');show();try{location.hash='scena-'+(si+1)}catch(e){}};
 const next=()=>{if(k<S[si].steps.length-1){k++;show()}else if(si<S.length-1){si++;k=0;render()}};
 const prev=()=>{if(k>0){k--;show()}else if(si>0){si--;k=S[si].steps.length-1;render()}};
 toc.innerHTML=S.map((s,i)=>`<button data-i="${i}">${i+1}. ${s.t}</button>`).join('');
