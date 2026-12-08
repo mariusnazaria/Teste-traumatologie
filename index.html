@@ -362,21 +362,32 @@ c:'IL-6 contribuie la oboseală și la riscul cardiovascular crescut din AR.'}])
 
 /* 15 Clinica */
 const cell=(c,r)=>[30+c*520,20+r*330];
-const fpanel=(c,r,angs,lens,sw,lab)=>{const [x0,y0]=cell(c,r);return P(card(x0,y0,500,300)+finger(x0+200,y0+110,angs,lens,sw)+T(x0+250,y0+225,lab,{s:21,b1:1}),0,'fade')};
-const [hx,hy]=cell(1,1),[kx,ky]=cell(2,1);
-add('Din patogenie în clinică: mâna reumatoidă','Fiecare deformare are un mecanism: sinovita și edemul dau degetele fuziforme; panusul care distruge capsula, ligamentele și tendoanele dezechilibrează tendoanele și produce deformările fixe.','',
-[{g:fpanel(0,0,[0,0,0],[110,75,55],1,['Degete fuziforme','sinovită + edem al IFP']),
-c:'Degete fuziforme: sinovita și edemul articulațiilor IFP (interfalangiene proximale).'},
-{g:fpanel(1,0,[15,-40,50],[110,75,55],null,['„Gât de lebădă”','IFP hiperextensie, IFD flexie']),
-c:'„Gât de lebădă”: hiperextensie în IFP (interfalangiene proximale) și flexie în IFD (interfalangiene distale).'},
-{g:fpanel(2,0,[0,70,-45],[110,75,55],null,['Butonieră','IFP flexie, IFD hiperextensie']),
-c:'Butonieră: flexie în IFP (interfalangiene proximale) și hiperextensie în IFD (interfalangiene distale).'},
-{g:fpanel(0,1,[55,-75],[95,70],null,['Police în Z','MCF flexie, IF hiperextensie']),
-c:'Police în Z: flexie în MCF (metacarpofalangiană) și hiperextensie în IF (interfalangiană) a policelui.'},
-{g:P(card(hx,hy,500,300)+`<path d="M${hx+40} ${hy+130}L${hx+150} ${hy+130}Q${hx+178} ${hy+72} ${hx+206} ${hy+128}Q${hx+238} ${hy+146} ${hx+270} ${hy+130}Q${hx+300} ${hy+72} ${hx+332} ${hy+128}L${hx+460} ${hy+138}Q${hx+474} ${hy+152} ${hx+460} ${hy+164}L${hx+332} ${hy+176}L${hx+40} ${hy+182}Z" fill="${C.skin}" stroke="#B9775A" stroke-width="2"/>`+T(hx+178,hy+62,'carp',{s:18,w:700,c:C.ocl})+T(hx+300,hy+62,'MCF',{s:18,w:700,c:C.ocl})+T(hx+250,hy+225,['„Cocoașă de cămilă”','tumefiere carp + MCF, atrofie interosoasă'],{s:21,b1:1}),0,'fade'),
+const ph=(c,r,src,lab)=>{const [x0,y0]=cell(c,r);return P(card(x0,y0,500,300)+`<image href="img/${src}.jpg" x="${x0+12}" y="${y0+12}" width="476" height="220" preserveAspectRatio="xMidYMid slice"/>`+T(x0+250,y0+272,lab,{s:24,w:700}),0,'fade')};
+add('Din patogenie în clinică: mâna reumatoidă','Fiecare deformare are un mecanism: sinovita și edemul dau degetele fuziforme; panusul care distruge capsula, ligamentele și tendoanele dezechilibrează tendoanele și produce deformările fixe. Imagini: prezentarea catedrei și Wikimedia Commons.','',
+[{g:ph(0,0,'fuziforme','Degete fuziforme'),
+c:'Degete fuziforme: tumefierea simetrică a articulațiilor IFP (interfalangiene proximale) prin sinovită și edem; IFD (interfalangiene distale) rămân neafectate.'},
+{g:ph(1,0,'gat_lebada','„Gât de lebădă”'),
+c:'„Gât de lebădă”: hiperextensie în IFP (interfalangiene proximale) și flexie în IFD (interfalangiene distale), prin scurtarea mușchilor interosoși.'},
+{g:ph(2,0,'butoniera','Butonieră'),
+c:'Butonieră: flexie în IFP (interfalangiene proximale) și hiperextensie în IFD (interfalangiene distale); IFP herniază prin bandeleta centrală a extensorului rupt.'},
+{g:ph(0,1,'deviere_ulnara','Deviere ulnară'),
+c:'Deviere ulnară a degetelor cu subluxație volară în MCF (metacarpofalangiene), prin distrucția capsulei și ligamentelor.'},
+{g:ph(1,1,'cocoasa_camila','„Cocoașă de cămilă”'),
 c:'Mâna în „cocoașă de cămilă”: tumefierea carpului și a MCF (metacarpofalangiene), cu atrofia mușchilor interosoși între ele.'},
-{g:P(card(kx,ky,500,300)+`<circle cx="${kx+250}" cy="${ky+105}" r="80" fill="#FBFAF7" stroke="${C.ink}" stroke-width="5"/><path d="M${kx+250} ${ky+105}L${kx+250} ${ky+25}A80 80 0 0 1 ${kx+290} ${ky+36}Z" fill="${C.ocl}" opacity=".35"/>${Array.from({length:12},(_,i)=>{const [a,b]=pol(i*Math.PI/6,70),[c2,d2]=pol(i*Math.PI/6,78);return `<line x1="${f(kx+250+a)}" y1="${f(ky+105+b)}" x2="${f(kx+250+c2)}" y2="${f(ky+105+d2)}" stroke="${C.ink}" stroke-width="3"/>`}).join('')}<path d="M${kx+250} ${ky+105}L${kx+210} ${ky+80}M${kx+250} ${ky+105}L${kx+250} ${ky+40}" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/>`+T(kx+250,ky+225,['Redoare matinală ≥ 1 oră','reflectă sinovita activă'],{s:21,b1:1}),0,'fade'),
-c:'Redoarea matinală ≥ 1 oră reflectă sinovita activă. Deformările apar când panusul distruge capsula, ligamentele și tendoanele.'}]);
+{g:(()=>{const [x0,y0]=cell(2,1);return P(card(x0,y0,500,300)+`<rect x="${x0+12}" y="${y0+12}" width="476" height="220" rx="6" fill="#111"/><image href="img/rx_hand65.jpg" x="${x0+12}" y="${y0+12}" width="476" height="220" preserveAspectRatio="xMidYMid meet"/>`+T(x0+250,y0+272,'Radiografic',{s:24,w:700}),0,'fade')})(),
+c:'Pe radiografie aceleași deformări: deviere ulnară, subluxații MCF (metacarpofalangiene), distrucția carpului și osteoporoză difuză.'}]);
+
+/* 15b Radiologic */
+const rx=(i,src,lab)=>{const x0=22+i*392,y0=18;return P(card(x0,y0,376,660)+`<rect x="${x0+12}" y="${y0+12}" width="352" height="540" rx="8" fill="#111"/><image href="img/rx_${src}.jpg" x="${x0+12}" y="${y0+12}" width="352" height="540" preserveAspectRatio="xMidYMid meet"/>`+T(x0+188,y0+595,lab,{s:24,w:700,b1:1}),0,'fade')};
+add('Pe radiografie: de la eroziune la anchiloză','Aceeași pacientă apare în primul și ultimul cadru, la 8 ani distanță: progresia arată ce se întâmplă fără controlul inflamației. Imagini: Wikimedia Commons.','',
+[{g:rx(0,'w2009',['Stadiu precoce','carp neafectat']),
+c:'Stadiu precoce: oasele carpului au contur păstrat, spațiile articulare sunt păstrate, se vede doar osteopenia (scăderea densității osoase) periarticulară.'},
+{g:rx(1,'pip',['Eroziuni','marginale IFP']),
+c:'Eroziuni marginale ale IFP (interfalangiene proximale): corticala este întreruptă la joncțiunea os–cartilaj, acolo unde panusul invadează osul.'},
+{g:rx(2,'hand65',['Deformări','deviere ulnară']),
+c:'Stadiul distructiv: deviere ulnară, subluxații MCF (metacarpofalangiene), distrucții ale carpului, osteoporoză difuză.'},
+{g:rx(3,'w2017',['Anchiloză','carp, după 8 ani']),
+c:'Stadiul terminal: spațiile intercarpiene dispar, oasele carpului fuzionează într-un bloc osos (anchiloză osoasă).'}]);
 
 /* 16 Terapie */
 const jak=`<circle cx="1420" cy="250" r="75" fill="#EEF4F8" stroke="${C.inh}" stroke-width="3"/><path d="M1410 160V200M1430 160V200" stroke="${C.il6}" stroke-width="8"/><rect x="1390" y="205" width="22" height="22" rx="4" fill="${C.il17}"/><rect x="1428" y="205" width="22" height="22" rx="4" fill="${C.il17}"/>`+T(1420,265,'JAK',{s:18,w:700,c:C.il17})+ar(1420,275,1420,305,C.inh,{w:3});
