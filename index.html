@@ -30,6 +30,11 @@ h1{margin:2px 0 0;font:700 clamp(22px,3.2vw,38px)/1.08 Cambria,'Tinos',Georgia,s
 .capt{margin:0 0 4px;font:700 clamp(13px,1.35vw,22px) Cambria,'Tinos',Georgia,serif;color:#04256A;display:flex;gap:14px;flex-wrap:wrap}.capt span{color:#566070}
 .rot{display:none;position:absolute;top:12px;left:0;right:0;margin:0;text-align:center;font-size:15px;color:#566070}@media (orientation:portrait) and (max-width:900px){html,body{overflow:hidden;height:100%}.stage{position:fixed;top:0;left:0;width:100vh;width:100dvh;height:100vw;transform-origin:top left;transform:rotate(90deg) translateY(-100%)}.wrap{display:none}.capbox{max-height:28vw;margin:0 1.5vh 1.2vw}.cap{font-size:clamp(15px,4.2vw,24px)}.capt{font-size:clamp(12px,3vw,16px)}.nxt{width:16vw;height:16vw;font-size:12vw}}
 .ex{font-family:'Cabin',Arial,sans-serif;color:#18202C;height:100%;display:flex;flex-direction:column;justify-content:center}.ex h3{margin:0 0 4px;font-size:22px;color:#B3261E;font-weight:700}.ex h3 span{color:#566070;font-weight:500;margin-left:14px}.ex p{margin:0;font-size:30px;line-height:1.25}
+.xbtn{position:absolute;right:2vw;top:calc(clamp(40px,7vh,70px) + 10px);z-index:3;min-height:44px;padding:0 20px;border:0;border-radius:6px;background:#04256A;color:#fff;font:700 clamp(15px,1.4vw,22px) 'Cabin',Arial,sans-serif;cursor:pointer}
+.xp{position:absolute;inset:0;z-index:4;background:#FFFFFF;color:#18202C;display:flex;flex-direction:column;cursor:default}.xp[hidden]{display:none}
+.xph,.xpf{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px max(3vw,14px)}.xph{border-bottom:3px solid #ED1C24;font:700 clamp(16px,1.8vw,28px) Cambria,'Tinos',Georgia,serif;color:#04256A}.xpf{border-top:1px solid #D3D9E2}
+.xp button{flex:none;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid #04256A;background:#fff;color:#04256A;font:700 16px 'Cabin',Arial,sans-serif;cursor:pointer}
+.xpb{flex:1;min-height:0;overflow:auto;padding:12px max(4vw,16px);font-size:clamp(17px,1.7vw,28px);line-height:1.5;touch-action:pan-x pan-y}.xpb p{margin:0 auto .5em;max-width:68ch}
 .st{transition:opacity .6s}.st.old{opacity:.7}
 .nxt{position:absolute;right:2vw;top:50%;transform:translateY(-50%);width:clamp(56px,7vw,110px);height:clamp(56px,7vw,110px);border-radius:50%;border:1px solid rgba(4,37,106,.22);background:rgba(255,255,255,.5);color:rgba(4,37,106,.55);font:300 clamp(40px,5vw,80px)/1 Arial,sans-serif;cursor:pointer;opacity:.55;transition:opacity .2s}
 .nxt:hover,.nxt:focus-visible{opacity:1;outline:none}
@@ -59,6 +64,8 @@ h1{margin:2px 0 0;font:700 clamp(22px,3.2vw,38px)/1.08 Cambria,'Tinos',Georgia,s
 <div class="art"><svg id="sv" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Planșa animată a scenei curente"></svg>
 <button class="nxt" id="bOver" aria-label="Următorul pas">›</button></div>
 <div class="capbox"><p class="capt"><b id="ttl2"></b><span id="ctr2"></span></p><p class="cap" id="cap" aria-live="polite"></p></div>
+<div class="xp" id="xp" hidden><div class="xph"><b id="xpT"></b><button id="xpX" aria-label="Închide explicația">✕ Închide</button></div><div class="xpb" id="xpB"></div><div class="xpf"><button id="xpPrev">‹ Pasul anterior</button><button id="xpNext">Pasul următor ›</button></div></div>
+<button class="xbtn" id="xbtn">Explică</button>
 <div class="thin"><i id="pg2"></i></div>
 </div>
 <main class="wrap">
@@ -446,6 +453,221 @@ M(5,[[0,1],[2,3,4]],['Limfocitul T CD4+ activat se multiplică (expansiune clona
 M(6,[[0,1,2,3]],['Faza preclinică: ACPA (anticorpi anti-proteine citrulinate) cresc cu ani înainte de debut, fără simptome. Se formează întâi pe mucoase, apoi în sinovială; artrita apare abia mai târziu.']);
 M(7,[[0,1],[2,3]],['TNF-α (factorul de necroză tumorală alfa) și IL-1 (interleukina 1) activează endoteliul; limfocitele T, B și monocitele trec din vas în membrana sinovială, unde monocitele devin macrofage.','VEGF (factorul de creștere endotelial vascular), TNF-α, IL-1 și IL-8 (interleukina 8) formează vase noi, care aduc tot mai multe celule: infiltratul inflamator crește.']);
 const PANEL=`<rect x="24" y="708" width="1552" height="186" rx="20" fill="#FFFFFF" stroke="#E4DED2" stroke-width="2"/><foreignObject x="56" y="712" width="1488" height="178"><div xmlns="http://www.w3.org/1999/xhtml" class="ex" id="ex"><h3 id="exT"></h3><p id="exP"></p></div></foreignObject>`;
+/* ---------- explicații detaliate (scenă → pas) ---------- */
+const EX=[
+/* 1 Titlu */
+[`Artrita reumatoidă (AR) este o boală autoimună: sistemul imun atacă țesuturile proprii, în primul rând membrana sinovială (stratul care căptușește articulația).
+Lanțul pe scurt:
+1) O persoană cu predispoziție genetică întâlnește un factor de mediu (de exemplu fumul de țigară).
+2) Unele proteine proprii se modifică chimic (citrulinare) și par străine.
+3) Limfocitele T le recunosc și ajută limfocitele B să producă autoanticorpi.
+4) Inflamația ajunge în articulație, unde citokinele (moleculele-semnal dintre celule) o întrețin.
+5) Sinoviala îngroșată devine panus, iar cartilajul și osul se distrug.`],
+/* 2 Teren */
+[`Moleculele HLA (antigene leucocitare umane) de clasa II sunt „tăvile” pe care o celulă prezintă fragmente de proteine limfocitelor T.
+La mulți pacienți, alelele HLA-DR4 și HLA-DR1 au în șanțul de legare aceeași secvență scurtă de aminoacizi, numită „epitop comun”. Această zonă este încărcată pozitiv.
+Arginina, tot pozitivă, este respinsă și se leagă slab. Când devine citrulină (neutră), peptidul se fixează bine în șanț și poate fi prezentat limfocitului T.
+Așa se explică de ce gena contează: ea hotărăște ce fragment ajunge să fie „arătat” sistemului imun. Prezența a două alele de risc se asociază cu boală mai severă.`,
+`Gemenii identici au aceleași gene, dar dacă unul face AR, celălalt o face doar în circa 12–15% din cazuri. Deci genele pregătesc terenul, iar mediul și întâmplarea (de exemplu ce limfocite se formează) decid.
+Femeile fac boala mai des: estrogenii susțin supraviețuirea limfocitelor B și producerea de anticorpi.
+În sarcină, imunitatea mamei devine mai tolerantă, ca să nu respingă fătul: cresc limfocitele T reglatoare și citokinele antiinflamatorii, deci boala se ameliorează.
+După naștere, aceste frâne dispar brusc și crește prolactina (cu efect proinflamator), de aceea apare puseul.`],
+/* 3 Triggeri */
+[`Fumatul, pas cu pas:
+1) Fumul irită și lezează celulele din căile respiratorii.
+2) Calciul crește în celulele lezate și activează enzimele PAD (peptidil-arginin-deiminaze).
+3) Acestea transformă arginina din proteine în citrulină.
+4) La persoanele cu HLA de risc, proteinele modificate sunt prezentate limfocitelor T, iar apoi apar ACPA (anticorpi anti-proteine citrulinate).
+Porphyromonas gingivalis, bacteria parodontitei, are propria enzimă PAD. Astfel citrulinează proteine direct în gingie, într-un loc deja inflamat.
+Concluzia: autoimunitatea poate începe departe de articulație.`,
+`Cum poate un microb sau un țesut propriu să declanșeze boala:
+• Mimetism molecular: un fragment microbian seamănă cu unul propriu, iar răspunsul pornit contra microbului lovește și țesutul gazdei.
+• EBV (virusul Epstein-Barr) infectează limfocitele B și le poate menține activate mult timp.
+• Microbiota intestinală modificată (disbioză) schimbă echilibrul dintre limfocitele reglatoare și cele proinflamatorii din mucoasă.
+• Colagenul de tip II, proteoglicanii și hsp60 (proteina de șoc termic 60) pot deveni ținte după ce lezarea țesutului le expune sistemului imun.
+Niciunul dintre acești factori nu este, singur, o cauză dovedită a bolii.`],
+/* 4 Citrulinare */
+[`Proteinele sunt lanțuri de aminoacizi. Unul dintre ei, arginina, are la capătul lanțului lateral o grupare cu sarcină pozitivă. Prin această sarcină el se leagă de zonele negative și ajută proteina să-și păstreze forma.
+Enzimele PADI2 și PADI4 (peptidil-arginin-deiminazele 2 și 4) se găsesc în macrofage și neutrofile. Ele au nevoie de mult calciu pentru a lucra, iar calciul crește mai ales când celula este lezată sau moare. Atunci enzimele ajung și în afara celulei.`,
+`Enzima înlocuiește o grupare =NH cu un atom de oxigen (=O) și eliberează amoniac. Urmările, pas cu pas:
+1) Dispare sarcina pozitivă.
+2) Se rup unele legături din interiorul proteinei, iar ea se desface și își schimbă forma.
+3) Apar fragmente pe care sistemul imun nu le-a „învățat” să le tolereze: neoantigene.
+4) Exemple de proteine-țintă: fibrina, vimentina, α-enolaza, colagenul de tip II.
+Citrulinarea este un proces normal. Problema apare când, la o persoană predispusă, sistemul imun reacționează împotriva produsului ei.`],
+/* 5 Prezentarea antigenului */
+[`1) Celula dendritică „înghite” proteina citrulinată din mucoasă.
+2) O taie în fragmente mici (peptide).
+3) Așază un fragment pe molecula HLA de clasa II și îl scoate la suprafață.
+4) Dacă are și semnale de pericol (infecție, leziune), se maturizează și pleacă prin vasele limfatice.
+5) În ganglion se întâlnește cu foarte multe limfocite T, până găsește unul cu receptorul potrivit.
+Se numește APC (celulă prezentatoare de antigen), pentru că prezintă antigenul altei celule.`,
+`Limfocitul T are nevoie de două semnale, ca o ușă cu două chei:
+• Semnalul 1, „ce atac”: TCR (receptorul celulei T) recunoaște peptidul citrulinat așezat pe HLA-DR4.
+• Semnalul 2, „există pericol”: CD80/CD86 de pe celula dendritică se leagă de CD28 de pe limfocit.
+Doar cu semnalul 1, limfocitul devine inactiv (anergie). Cu ambele, produce IL-2 (interleukina 2), se înmulțește și devine limfocit T helper.
+Apoi, după citokinele din jur, devine Th1 (T helper 1, activează macrofagele) sau Th17 (T helper 17, produce interleukina 17).`],
+/* 6 Autoanticorpi */
+[`Expansiune clonală înseamnă că un singur limfocit se divide de multe ori și dă mii de copii cu același receptor, deci cu aceeași țintă.
+În mod normal, limfocitele care atacă propriul organism sunt ținute în frâu de Treg (limfocite T reglatoare): ele secretă IL-10 (interleukina 10) și TGF-β (factorul de creștere transformant beta) și blochează activarea.
+În AR, frâna lucrează slab, mai ales într-un mediu bogat în IL-6 (interleukina 6), care împinge limfocitele spre tipul proinflamator Th17. Toleranța se pierde.`,
+`1) Limfocitul B prinde proteina citrulinată cu receptorul său și o prezintă limfocitului T.
+2) Limfocitul T îi dă ajutor prin contact (CD40L – CD40) și prin citokine.
+3) Limfocitul B devine plasmocit, o „fabrică” de anticorpi.
+ACPA se leagă de proteinele citrulinate, iar RF (factorul reumatoid) se leagă de partea Fc (coada) a imunoglobulinei G (IgG). Se formează complexe imune care întrețin inflamația.
+ACPA sunt mult mai specifici pentru AR (circa 95%) decât RF, care apare și în infecții cronice, alte boli autoimune și la vârstnici.`],
+/* 7 Preclinic */
+[`Autoimunitatea începe cu ani (uneori peste 10) înaintea primei articulații umflate.
+1) Apar ACPA și RF în sânge, în titru mic.
+2) În timp, titrul crește, iar anticorpii recunosc tot mai multe proteine citrulinate (extinderea epitopilor).
+3) Cresc și citokinele din sânge.
+4) Poate apărea artralgia (durere fără tumefiere).
+5) Un „al doilea eveniment” (leziune mică, infecție) aduce autoanticorpii și celulele imune în articulație și apare artrita.
+Practic: un pacient cu artralgii și ACPA pozitivi trebuie urmărit atent.`],
+/* 8 Intrarea în articulație */
+[`Endoteliul este stratul de celule care căptușește vasul. Celulele imune nu pot ieși din sânge în mod întâmplător:
+1) TNF-α (factorul de necroză tumorală alfa) și IL-1 (interleukina 1) fac endoteliul să scoată la suprafață molecule de adeziune (selectine, apoi ICAM-1 și VCAM-1 – molecule de adeziune intercelulară și vasculară).
+2) Leucocitul se rostogolește pe perete (selectine).
+3) Se oprește și aderă ferm (integrine).
+4) Se strecoară printre celulele endoteliale.
+5) Urmează chemokinele (molecule care îl „cheamă”) până în sinovială.`,
+`Sinoviala inflamată consumă mult oxigen și devine hipoxică (săracă în oxigen). Hipoxia și citokinele cresc VEGF (factorul de creștere endotelial vascular), care face să încolțească vase noi.
+Cercul vicios: mai multe vase → mai multe celule imune → mai multe citokine → mai mult consum de oxigen → și mai multe vase.
+Fără vasele noi, țesutul îngroșat (viitorul panus) nu ar avea cum să crească.`],
+/* 9 Sinovita */
+[`Intima este stratul care vine în contact cu lichidul articular. Normal are 1–2 straturi de celule, produce lubrifiantul și curăță resturile.
+În AR ajunge la 10–20 de straturi din două motive: vin multe macrofage din sânge, iar fibroblaștii sinoviali se înmulțesc și mor greu (apoptoza, moartea celulară programată, este redusă).`,
+`Tipul A (asemănător macrofagului) curăță resturile și secretă TNF-α (factorul de necroză tumorală alfa) și IL-1 (interleukina 1).
+Tipul B, FLS (sinoviocite asemănătoare fibroblastelor), produce normal acid hialuronic și lubricină. În AR își schimbă comportamentul: secretă IL-6 (interleukina 6), MMP (metaloproteinaze, enzime care digeră matricea) și RANKL (semnalul pentru osteoclaste) și poate invada cartilajul.`,
+`Sub intimă, un țesut care în mod normal are puține celule se umple de limfocite, plasmocite și macrofage.
+Uneori limfocitele se grupează în structuri asemănătoare foliculilor din ganglion. Acolo limfocitele T și B cooperează și se produc autoanticorpi chiar în articulație, nu doar la distanță.`,
+`1) RF se leagă de partea Fc a imunoglobulinei G (IgG) și formează un complex imun.
+2) Complexul activează complementul (un grup de proteine din plasmă). Rezultă C5a, care cheamă neutrofilele.
+3) Macrofagele prind complexul prin receptorii Fc și secretă TNF-α și alte citokine.
+Astfel anticorpii nu sunt doar un „semn” al bolii, ci contribuie la inflamație.`,
+`Limfocitul B cu receptor de tip RF poate prinde un întreg complex imun, cu tot cu antigenul din el. Apoi prezintă fragmentele pe HLA limfocitului T.
+Limfocitul T, activat, ajută din nou limfocitul B: se închide un cerc care se autoîntreține.
+Rituximab distruge limfocitele B care poartă CD20 și întrerupe acest cerc. Plasmocitele mature nu au CD20, de aceea anticorpii scad treptat, nu imediat.`],
+/* 10 Citokine */
+[`Citokinele sunt mesaje chimice între celule. O celulă le secretă, alta le primește printr-un receptor și își schimbă activitatea.
+În articulație, macrofagele dau mai ales TNF-α și IL-1, fibroblaștii sinoviali dau IL-6, iar limfocitele Th17 (T helper 17) dau IL-17. Fiecare stimulează și celelalte surse, de aceea vorbim de o rețea, nu de un lanț simplu.`,
+`TNF-α (factorul de necroză tumorală alfa) este în vârful cascadei:
+1) Se leagă de receptorii săi și activează NF-κB (factor de transcripție care pornește genele inflamației).
+2) Celula produce IL-1, IL-6 și mai mult TNF-α (buclă autocrină).
+3) Endoteliul devine „lipicios” pentru leucocite.
+4) Fibroblaștii produc MMP și RANKL.
+De aceea blocarea doar a TNF-α poate scădea mai multe verigi deodată.`,
+`IL-1 (interleukina 1):
+1) Acționează asupra condrocitului (celula cartilajului): îl face să producă enzime care digeră matricea și îi scade sinteza de colagen și proteoglicani.
+2) Induce COX-2 (ciclooxigenaza 2), care produce PGE2 (prostaglandina E2). PGE2 dilată vasele și sensibilizează terminațiile nervoase, deci durere.
+3) Favorizează formarea osteoclastelor.
+AINS (antiinflamatoarele nesteroidiene) blochează COX și scad durerea, dar nu opresc distrucția.`,
+`IL-6 (interleukina 6) lucrează local și la distanță:
+• Ajută limfocitele B să devină plasmocite.
+• Împreună cu TGF-β (factorul de creștere transformant beta) orientează limfocitul T spre Th17 și scade formarea celor reglatoare.
+• Stimulează fibroblaștii sinoviali și osteoclastele.
+• În ficat pornește sinteza proteinelor de fază acută: CRP (proteina C reactivă), fibrinogen, hepcidină.
+Poate acționa și pe celule fără receptor propriu, cu ajutorul receptorului solubil.`,
+`IL-17 (interleukina 17) este un amplificator: singură are efect moderat, dar împreună cu TNF-α și IL-1 îl multiplică.
+Ea face fibroblaștii și macrofagele să secrete IL-6, IL-8 și alte molecule care cheamă neutrofilele. De asemenea crește RANKL, deci distrucția osului.
+În practica AR, blocarea IL-17 nu a dat rezultate comparabile cu anti-TNF sau anti-IL-6 și nu este un tratament standard.`],
+/* 11 Balanța */
+[`Citokinele proinflamatorii pornesc și întrețin răspunsul: dilată vasele, cheamă celule, activează enzime și osteoclaste. În mod normal ele sunt utile, de exemplu în apărarea contra infecțiilor. Problema este cantitatea mare și durata.`,
+`Fiecare frână are un mecanism:
+• IL-1ra (antagonistul receptorului IL-1) ocupă receptorul fără să-l activeze. Anakinra este forma lui folosită ca medicament.
+• sTNFR (receptorul solubil al TNF) prinde TNF-α în lichid, înainte să ajungă la celulă. Etanercept copiază acest mecanism.
+• IL-10 și IL-4 reduc producția de citokine proinflamatorii de către macrofage.`,
+`În AR frânele există și chiar cresc, dar mult mai puțin decât semnalele de accelerare. Contează raportul, nu doar valoarea absolută. Cât timp balanța rămâne înclinată, sinovita nu se stinge singură, iar fiecare lună de inflamație activă adaugă leziuni. De aici regula tratamentului precoce, cu țintă de remisiune.`],
+/* 12 Panus */
+[`Prima fază seamănă cu orice inflamație acută: vasele se dilată și devin mai permeabile, plasma iese în țesut (edem) și în cavitate (revărsat articular). Clinic: articulație umflată, caldă, dureroasă. Leziunile sunt încă reversibile.`,
+`Faza a doua: celulele se înmulțesc și se acumulează. Intima se îngroașă, apar infiltrate de limfocite și vase noi, iar sinoviala formează vilozități. Redoarea matinală se explică prin acumularea de lichid și mediatori inflamatori în timpul repausului nocturn.`,
+`Panusul este țesut de granulație format din fibroblaști activați, macrofage, limfocite și vase noi. Se comportă invaziv: se întinde peste cartilaj de la margine spre centru, se lipește de el și îl digeră la linia de contact. Nu este o tumoră, deoarece creșterea depinde de inflamație.`,
+`De ce eroziunile apar întâi la margini: acolo există „zone goale”, unde osul din interiorul capsulei nu este acoperit de cartilaj. Panusul atinge direct osul și îl atacă. De aceea pe radiografie primele eroziuni se caută la marginile articulațiilor mici de la mâini și picioare.`],
+/* 13 Cartilaj */
+[`Cartilajul alunecă ușor datorită acidului hialuronic și lubricinei. În inflamație, acidul hialuronic este fragmentat și diluat, iar lubricina scade. Lichidul devine mai puțin vâscos, frecarea crește și suprafața se uzează mai repede.`,
+`Panusul se așază peste cartilaj ca o pătură vie. La linia de contact, fibroblaștii și macrofagele eliberează enzime. Totodată el împiedică hrănirea cartilajului, care nu are vase și primește substanțele din lichidul sinovial.`,
+`Matricea cartilajului are două componente: colagenul de tip II (rețeaua care dă rezistență) și proteoglicanii (rețin apa și amortizează).
+1) IL-1 și TNF-α activează condrocitul.
+2) El secretă MMP: MMP-1 și MMP-13 taie colagenul, MMP-3 degradează proteoglicanii și activează alte MMP.
+3) Alte enzime (agrecanaze) taie proteoglicanii.
+Cartilajul își distruge astfel propria matrice, din interior.`,
+`TIMP (inhibitorii tisulari ai metaloproteinazelor) se leagă de MMP și le opresc. În mod normal, distrugerea și refacerea matricei sunt echilibrate. În AR, MMP cresc mult mai mult decât TIMP, iar balanța se mută spre degradare.`,
+`Condrocitele sunt singurele celule care produc matricea. Ele mor prin apoptoză sub acțiunea citokinelor și a radicalilor liberi. Cartilajul adult are puține celule, care practic nu se divid și nu au aport de sânge, de aceea pierderea nu se repară.`,
+`Neutrofilele sunt foarte numeroase în lichidul sinovial. Activate de complexele imune, eliberează elastază, colagenază și radicali liberi de oxigen, care atacă suprafața cartilajului. Pe radiografie cartilajul nu se vede; subțierea lui apare ca îngustare uniformă a spațiului dintre oase.`],
+/* 14 Os */
+[`Osul se remodelează permanent: osteoblastele îl construiesc, osteoclastele îl resorb. În AR, citokinele rup echilibrul în două direcții: stimulează resorbția și, prin TNF-α, frânează osteoblastele. De aceea eroziunile se repară greu.`,
+`RANKL (ligandul receptorului activator al NF-κB) este o moleculă de pe suprafața celulelor sau eliberată în jur. În sinoviala reumatoidă sursele principale sunt fibroblaștii sinoviali și limfocitele T activate; contribuie și limfocitele B.`,
+`1) M-CSF (factorul de stimulare a coloniilor de macrofage) ține în viață precursorii, care provin din aceeași linie cu monocitele, și le crește numărul.
+2) RANKL se leagă de receptorul RANK de pe ei.
+3) Semnalul pornește programul genetic de osteoclast.
+Sunt necesare ambele semnale. TNF-α și IL-6 amplifică procesul.`,
+`Mai mulți precursori se unesc într-o celulă mare, cu mai mulți nuclei. Aceasta se lipește etanș de os și creează dedesubt un spațiu închis:
+1) Pompează acid, care dizolvă mineralul (hidroxiapatita).
+2) Eliberează catepsina K, care digeră colagenul de tip I.
+„Marginea în perie” (plicaturată) mărește suprafața de lucru.`,
+`ACPA pot recunoaște proteine citrulinate de pe precursorii de osteoclast. Aceștia secretă IL-8 și se transformă mai ușor în osteoclaste. Așa se poate explica pierderea de os și durerea articulară chiar înainte de sinovita vizibilă, precum și boala mai erozivă la pacienții ACPA pozitivi.`,
+`OPG (osteoprotegerina) este o „momeală”: leagă RANKL înainte ca acesta să ajungă la receptorul RANK. Contează raportul RANKL/OPG; în AR el crește. Denosumab, un anticorp anti-RANKL, încetinește eroziunile, dar nu reduce inflamația și nu protejează cartilajul.`,
+`Trei tipuri de pierdere osoasă:
+• Eroziuni marginale: panusul și osteoclastele, local.
+• Osteopenie juxta-articulară: citokinele din articulația vecină, semn radiologic precoce.
+• Osteoporoză generalizată: inflamația sistemică, imobilizarea și glucocorticoizii.
+De aceea la pacientul cu AR se evaluează riscul de fractură.`],
+/* 15 IL-6 sistemic */
+[`Articulația inflamată are vase numeroase și permeabile, deci citokinele trec ușor în sânge. Cu cât sunt mai multe articulații active, cu atât efectul general este mai mare. Așa o boală articulară ajunge să afecteze tot organismul.`,
+`1) IL-6 se leagă de receptorul de pe hepatocit.
+2) Se activează calea JAK/STAT (Janus kinaze și transmițători ai semnalului).
+3) Ficatul produce CRP și fibrinogen.
+Fibrinogenul crescut face eritrocitele să se aglomereze, deci crește VSH (viteza de sedimentare a hematiilor). Atenție: tocilizumab scade CRP chiar dacă există o infecție, care astfel poate fi mascată.`,
+`1) IL-6 crește hepcidina.
+2) Hepcidina distruge feroportina, „ușa” prin care fierul iese din celule.
+3) Fierul rămâne închis în macrofage și nu se mai absoarbe bine din intestin.
+4) Măduva are depozite, dar nu are fier disponibil pentru hemoglobină.
+Tipic: fier seric scăzut, feritină normală sau crescută. Deosebiți de anemia prin lipsă de fier, unde feritina este scăzută (de exemplu din sângerare la AINS).`,
+`Oboseala apare prin acțiunea citokinelor asupra sistemului nervos, prin anemie, durere și somn slab.
+Riscul cardiovascular: inflamația cronică lezează endoteliul și grăbește ateroscleroza, face placa mai instabilă și sângele mai predispus la coagulare. Controlul bolii, renunțarea la fumat și tratarea factorilor de risc contează la fel.`],
+/* 16 Clinica */
+[`Tumefierea este în jurul articulației interfalangiene proximale (de mijloc) prin sinovită, revărsat și edem. Mijlocul degetului se lărgește, capetele rămân subțiri: formă de fus. Este un semn precoce și poate dispărea cu tratament, pentru că structurile nu sunt încă rupte.`,
+`Echilibrul degetului depinde de tendoane care trag în direcții opuse. Sinovita slăbește placa palmară de la articulația proximală, iar mușchii interosoși scurtați trag extensorul. Rezultă: articulația proximală se hiperextinde, iar cea distală se îndoaie.`,
+`1) Sinovita articulației proximale întinde și rupe bandeleta centrală a tendonului extensor.
+2) Bandeletele laterale alunecă spre palmă.
+3) Din extensori devin flexori ai articulației proximale și trag în extensie articulația distală.
+Capul articulației iese printre bandelete, ca un nasture prin butonieră.`,
+`Sinovita metacarpofalangienelor întinde capsula și ligamentele. Tendoanele extensoare alunecă spre marginea ulnară (spre degetul mic). La aceasta se adaugă deviația radială a carpului și forța de prindere, care împing degetele în aceeași direcție.`,
+`Între carp și metacarpofalangiene apare un contur în două „cocoașe”: ambele zone sunt umflate de sinovită. Mușchii interosoși se atrofiază din cauza nefolosirii și a inflamației, de aceea spațiile dintre metacarpiene par adâncite.`,
+`La citirea radiografiei urmăriți în ordine: alinierea (devieri, subluxații), osul (osteopenie, eroziuni), spațiile articulare (îngustare) și părțile moi (tumefiere). Afectarea este de obicei simetrică.`],
+/* 17 Radiologic */
+[`Primele modificări sunt tumefierea părților moi și osteopenia periarticulară. Radiografia poate fi normală la debut, de aceea pentru sinovită și eroziuni timpurii sunt mai sensibile ecografia și RMN (rezonanța magnetică nucleară).`,
+`Eroziunea este o întrerupere a corticalei acolo unde osul nu e acoperit de cartilaj. Ea arată că panusul și osteoclastele au ajuns deja în os și este un factor de prognostic nefavorabil.`,
+`Când cartilajul, osul, capsula și ligamentele sunt distruse, suprafețele nu se mai potrivesc, iar tracțiunea tendoanelor le deplasează. Deformarea fixă nu se corectează medicamentos; poate fi nevoie de chirurgie.`,
+`După distrugerea cartilajului, suprafețele osoase rămân față în față. Procesul de reparare formează punți de os între ele, mai ales în carp. Articulația nu se mai mișcă (anchiloză).`],
+/* 18 Terapie */
+[`Abatacept este o proteină care copiază CTLA-4 (frâna naturală a limfocitului T). Se leagă de CD80/CD86 mai puternic decât CD28. Semnalul 2 nu mai ajunge, deci limfocitul T nu se activează complet.`,
+`1) Rituximab se leagă de CD20 de pe limfocitul B.
+2) Celula este distrusă de complement și de alte celule imune.
+3) Dispare prezentarea de antigen de către limfocitele B și, treptat, scad autoanticorpii.
+Se folosește mai ales după eșecul altor terapii; răspunsul este mai bun la pacienții seropozitivi. Se verifică hepatita B înainte.`,
+`Infliximab și adalimumab sunt anticorpi contra TNF-α; etanercept este un receptor solubil care îl captează.
+De ce screening pentru tuberculoză: TNF-α ține macrofagele organizate în granulom, care închide bacilul. Fără TNF-α granulomul se desface și infecția latentă se reactivează.
+Se folosesc de obicei împreună cu metotrexatul, medicamentul de primă linie.`,
+`Tocilizumab ocupă receptorul IL-6, atât cel de pe membrană, cât și cel solubil. Scad sinovita, CRP, anemia și oboseala. De urmărit: neutrofilele, trombocitele, transaminazele, lipidele și infecțiile.`,
+`Multe citokine își transmit mesajul în celulă prin JAK (Janus kinaze), care activează proteinele STAT, iar acestea intră în nucleu și pornesc genele. Tofacitinib și baricitinib blochează acest releu și se iau pe cale orală. Riscuri de urmărit: infecții (inclusiv herpes zoster), tromboze și, la pacienții cu risc, evenimente cardiovasculare și neoplazii.`],
+/* 19 Rezumat */
+[`Genele (HLA-DR) nu produc singure boala, dar decid ce fragmente de proteine sunt prezentate limfocitelor T.`,
+`Mediul dă „scânteia”: fumatul și bacteria parodontitei cresc citrulinarea în mucoase.`,
+`Enzimele PADI schimbă arginina în citrulină; proteina proprie ajunge să pară străină.`,
+`Celula dendritică prezintă peptidul și dă două semnale; limfocitul T CD4+ se activează și se înmulțește.`,
+`Limfocitele T ajută limfocitele B, care devin plasmocite și produc ACPA și RF.`,
+`Celulele ajung în sinovială, iar citokinele se stimulează reciproc: inflamația devine cronică.`,
+`Sinoviala îngroșată și vascularizată devine panus, care invadează de la margini.`,
+`MMP digeră cartilajul, iar RANKL formează osteoclastele care resorb osul. Cartilajul și osul pierdut se refac foarte greu.`,
+`Clinic apar sinovita, deformările și efectele generale. Fiecare verigă de mai sus poate fi o țintă de tratament, iar cu cât se intervine mai devreme, cu atât se salvează mai mult din articulație.`],
+/* 20 Întrebări (răspunsurile) */
+[`Răspuns: fumul activează enzimele PAD în plămân → proteine citrulinate → la persoanele cu HLA de risc, limfocitele T și B reacționează → ACPA circulă în tot corpul și, ulterior, apare inflamația în articulații.`,
+`Răspuns: nu. RF este un produs al răspunsului imun, care apoi poate întreține inflamația prin complexe imune. AR există și fără RF, iar RF există și fără AR.`,
+`Răspuns: osteoclastul este celula care resoarbe osul. Țesutul sinovial inflamat îi dă semnalele (RANKL, TNF-α, IL-1, IL-6) și enzimele care distrug mai ales cartilajul.`,
+`Răspuns: IL-6 ajunge prin sânge la ficat, care produce CRP și hepcidină. Hepcidina închide fierul în depozite, deci măduva nu poate face suficientă hemoglobină.`,
+`Răspuns: tuberculoza. Blocarea TNF-α desface granulomul care ține bacilul închis. Se testează înainte de tratament, iar infecția latentă se tratează.`]
+];
 /* ---------- motor ---------- */
 const sv=document.getElementById('sv'),cap=document.getElementById('cap'),ttl=document.getElementById('ttl'),eb=document.getElementById('eb'),ctr=document.getElementById('ctr'),pg=document.getElementById('pg'),notes=document.getElementById('notes'),toc=document.getElementById('toc');
 const total=S.reduce((a,s)=>a+s.steps.length,0);
@@ -487,6 +709,15 @@ document.getElementById('bFs').onclick=()=>{const el=document.documentElement;tr
 document.getElementById('stage').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();(matchMedia('(orientation:portrait) and (max-width:900px)').matches?(e.clientY-r.top<r.height*.3):(e.clientX-r.left<r.width*.3))?prev():next()});
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}});
 const h=/^#scena-(\d+)$/.exec(location.hash);if(h){const n=+h[1]-1;if(n>=0&&n<S.length)si=n}
+const xp=document.getElementById('xp'),xpB=document.getElementById('xpB');
+const fillX=()=>{const sc=S[si];document.getElementById('xpT').textContent=`${sc.t} · pasul ${k+1} din ${sc.steps.length}`;xpB.replaceChildren(...[sc.steps[k].c,...EX[si][k].split('\n')].map((l,i)=>{const p=document.createElement('p');p.textContent=l;if(!i)p.style.fontWeight='700';return p}));xpB.scrollTop=0};
+const openX=v=>{xp.hidden=!v;if(v)fillX()};
+xp.addEventListener('click',e=>e.stopPropagation());
+document.getElementById('xbtn').addEventListener('click',e=>{e.stopPropagation();openX(true)});
+document.getElementById('xpX').onclick=()=>openX(false);
+document.getElementById('xpNext').onclick=()=>{next();if(ov)next();fillX()};
+document.getElementById('xpPrev').onclick=()=>{if(ov){ov=false;show();focus()}prev();fillX()};
+addEventListener('keydown',e=>{if(e.key==='Escape')openX(false);else if(!xp.hidden)setTimeout(fillX,0)});
 render();
 }
 </script>
