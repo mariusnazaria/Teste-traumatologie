@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tratamentul lupusului eritematos sistemic</title>
+<meta name="claude:search" content="Animație interactivă pas cu pas despre tratamentul lupusului eritematos sistemic: hidroxiclorochina (Plaquenil) și medicamentele care țintesc verigile patogeniei – interferon, limfocite T și B, BAFF, CD20. Cu explicații detaliate la fiecare pas.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Tinos:wght@400;700&display=swap">
+<style>
+/* VOICE: clinic, calm, de atlas medical; IDEA: planșă de atlas care se construiește la fiecare atingere;
+   PICTURE: scena SVG cu celule desenate, cât mai mare; COLOUR: hârtie caldă, cerneală bleumarin, fiecare celulă cu culoarea ei;
+   TYPE: Source Serif 4 pentru titluri, Source Sans 3 pentru text; LAYOUT: titlu sus, planșa, explicația, comenzile jos. */
+:root{color-scheme:light dark;--bg:light-dark(#EEF0F3,#11151C);--ink:light-dark(#18202C,#E8ECF2);--mut:light-dark(#566070,#A7B1C0);--card:light-dark(#FFFFFF,#1A2029);--line:light-dark(#D5DAE2,#2C3440);--acc:#ED1C24;--usmf:#04256A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Cabin',Arial,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:none;margin:0 auto;padding:10px max(1.5vw,8px) 20px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
+.eb{margin:0;font-size:14px;color:var(--usmf);font-weight:700}
+h1{margin:2px 0 0;font:700 clamp(22px,3.2vw,38px)/1.08 Cambria,'Tinos',Georgia,serif;text-wrap:balance}
+.ctr{font-size:14px;color:var(--mut);white-space:nowrap}
+.stage{position:relative;width:100vw;height:100vh;height:100dvh;background:#FFFFFF;overflow:hidden;cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column}
+.art{position:relative;flex:1 1 auto;min-height:0;display:flex}
+.capbox{flex:none;margin:0 1.5vw 1.6vh;background:#FFFFFF;border:1px solid #D3D9E2;border-left:5px solid #04256A;border-radius:4px;padding:clamp(8px,1.4vh,16px) clamp(14px,2.5vw,40px);color:#18202C;max-height:30vh;overflow:auto;box-shadow:0 1px 3px rgba(20,30,50,.06)}
+.capt{margin:0 0 4px;font:700 clamp(13px,1.35vw,22px) Cambria,'Tinos',Georgia,serif;color:#04256A;display:flex;gap:14px;flex-wrap:wrap}.capt span{color:#566070}
+.rot{display:none;position:absolute;top:12px;left:0;right:0;margin:0;text-align:center;font-size:15px;color:#566070}@media (orientation:portrait) and (max-width:900px){html,body{overflow:hidden;height:100%}.stage{position:fixed;top:0;left:0;width:100vh;width:100dvh;height:100vw;transform-origin:top left;transform:rotate(90deg) translateY(-100%)}.wrap{display:none}.capbox{max-height:28vw;margin:0 1.5vh 1.2vw}.cap{font-size:clamp(15px,4.2vw,24px)}.capt{font-size:clamp(12px,3vw,16px)}.nxt{width:16vw;height:16vw;font-size:12vw}}
+.ex{font-family:'Cabin',Arial,sans-serif;color:#18202C;height:100%;display:flex;flex-direction:column;justify-content:center}.ex h3{margin:0 0 4px;font-size:22px;color:#B3261E;font-weight:700}.ex h3 span{color:#566070;font-weight:500;margin-left:14px}.ex p{margin:0;font-size:30px;line-height:1.25}
+.xbtn{position:absolute;right:2vw;top:calc(clamp(40px,7vh,70px) + 10px);z-index:3;min-height:44px;padding:0 20px;border:0;border-radius:6px;background:#04256A;color:#fff;font:700 clamp(15px,1.4vw,22px) 'Cabin',Arial,sans-serif;cursor:pointer}
+.xp{position:absolute;inset:0;z-index:4;background:#FFFFFF;color:#18202C;display:flex;flex-direction:column;cursor:default}.xp[hidden]{display:none}
+.xph,.xpf{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px max(3vw,14px)}.xph{border-bottom:3px solid #ED1C24;font:700 clamp(16px,1.8vw,28px) Cambria,'Tinos',Georgia,serif;color:#04256A}.xpf{border-top:1px solid #D3D9E2}
+.xp button{flex:none;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid #04256A;background:#fff;color:#04256A;font:700 16px 'Cabin',Arial,sans-serif;cursor:pointer}
+.xpb{flex:1;min-height:0;overflow:auto;padding:12px max(4vw,16px);font-size:clamp(17px,1.7vw,28px);line-height:1.5;touch-action:pan-x pan-y}.xpb p{margin:0 auto .5em;max-width:68ch}
+.st{transition:opacity .6s}.st.old{opacity:.7}
+.nxt{position:absolute;right:2vw;top:50%;transform:translateY(-50%);width:clamp(56px,7vw,110px);height:clamp(56px,7vw,110px);border-radius:50%;border:1px solid rgba(4,37,106,.22);background:rgba(255,255,255,.5);color:rgba(4,37,106,.55);font:300 clamp(40px,5vw,80px)/1 Arial,sans-serif;cursor:pointer;opacity:.55;transition:opacity .2s}
+.nxt:hover,.nxt:focus-visible{opacity:1;outline:none}
+.thin{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(4,37,106,.08)}.thin i{display:block;height:100%;width:0;background:#ED1C24;transition:width .3s}
+.band{flex:none;display:flex;align-items:center;gap:clamp(10px,2vw,28px);background:#04256A;color:#fff;padding:clamp(6px,1.1vh,12px) clamp(14px,2.5vw,40px);border-bottom:4px solid #ED1C24;font-size:clamp(12px,1.15vw,18px)}
+.bu{font:700 clamp(14px,1.35vw,22px) Cambria,'Tinos',Georgia,serif;letter-spacing:.2px}.bd{opacity:.85}.bn{margin-left:auto;opacity:.85;white-space:nowrap}
+@media(max-width:700px){.bd{display:none}}
+.stage svg{display:block;width:100%;height:100%;flex:1 1 auto;font-family:'Cabin',Arial,sans-serif;user-select:none}
+.cap{margin:0;font-size:clamp(16px,2.05vw,34px);line-height:1.3;text-wrap:pretty}
+.prog{height:6px;background:var(--line);border-radius:6px;margin:12px 0 0;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ctl button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px 'Cabin',Arial,sans-serif;cursor:pointer}
+.ctl .pri{background:#04256A;color:#fff;border-color:#04256A;flex:1 1 180px}
+.ctl button:focus-visible{outline:3px solid #E9A23B;outline-offset:2px}
+.panel{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.panel h2{margin:0 0 8px;font:700 20px Cambria,'Tinos',Georgia,serif}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+.toc button{text-align:left;min-height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:6px 10px;font:16px 'Cabin',Arial,sans-serif;cursor:pointer}
+.toc button.on{border-color:var(--acc);font-weight:700}
+.leg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.leg div{display:flex;align-items:center;gap:8px;font-size:15px}.leg svg{width:52px;height:52px;flex:none;background:#FBFAF7;border-radius:8px}
+.hint{font-size:14px;color:var(--mut);margin:8px 0 0}
+@media(max-width:600px){.ctl button{flex:1 1 40%}.top{flex-direction:column;align-items:flex-start}}
+</style>
+<div class="stage" id="stage" role="button" aria-label="Pasul următor (partea stângă: înapoi)">
+<div class="band"><span class="bu">USMF „Nicolae Testemițanu”</span><span class="bd">Reumatologie · Tratamentul LES: Plaquenil și terapiile țintite</span><span class="bn" id="bandN"></span></div>
+<div class="art"><svg id="sv" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Planșa animată a scenei curente"></svg>
+<button class="nxt" id="bOver" aria-label="Următorul pas">›</button></div>
+<div class="capbox"><p class="capt"><b id="ttl2"></b><span id="ctr2"></span></p><p class="cap" id="cap" aria-live="polite"></p></div>
+<div class="xp" id="xp" hidden><div class="xph"><b id="xpT"></b><button id="xpX" aria-label="Închide explicația">✕ Închide</button></div><div class="xpb" id="xpB"></div><div class="xpf"><button id="xpPrev">‹ Pasul anterior</button><button id="xpNext">Pasul următor ›</button></div></div>
+<button class="xbtn" id="xbtn">Explică</button>
+<div class="thin"><i id="pg2"></i></div>
+</div>
+<main class="wrap">
+<header class="top"><div><p class="eb" id="eb">Scena 1</p><h1 id="ttl">Tratamentul lupusului eritematos sistemic</h1></div><div class="ctr" id="ctr"></div></header>
+<div class="prog"><i id="pg"></i></div>
+<nav class="ctl">
+<button id="bPrev">← Înapoi</button><button id="bNext" class="pri">Următorul →</button>
+<button id="bToc">Cuprins</button><button id="bLeg">Legendă</button><button id="bNotes">Note vorbitor</button><button id="bFs">Ecran complet</button><button id="bHome">De la început</button>
+</nav>
+<p class="hint">Atinge planșa: partea dreaptă = pasul următor, partea stângă = înapoi. Tastatură: săgeți, spațiu. Surse: cursul „Lupusul eritematos sistemic” al Disciplinei de reumatologie și nefrologie, manualul de reumatologie, recomandările EULAR 2023.</p>
+<section class="panel" id="pToc" hidden><h2>Cuprins</h2><div class="toc" id="toc"></div></section>
+<section class="panel" id="pLeg" hidden><h2>Legenda celulelor și moleculelor</h2><div class="leg" id="leg"></div></section>
+<section class="panel" id="pNotes" hidden><h2>Note pentru vorbitor</h2><p id="notes" style="margin:0"></p></section>
+</main>
+
+<style>
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .6s ease-out both}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.fade{animation:fd .7s ease both}@keyframes fd{from{opacity:0}}
+.dr{stroke-dasharray:1;animation:dr .8s ease both}@keyframes dr{from{stroke-dashoffset:1}}
+.ah{animation:fd .3s .65s both}
+.fly{animation:fly 1.1s ease-out both}@keyframes fly{from{transform:translate(var(--fx),var(--fy));opacity:0}}
+.gx{transform-box:fill-box;transform-origin:left center;animation:gx 1.4s ease both}@keyframes gx{from{transform:scaleX(0)}}
+.gy{transform-box:fill-box;transform-origin:center top;animation:gy 1.3s ease both}@keyframes gy{from{transform:scaleY(0)}}
+.tilt{transform-box:view-box;transform-origin:800px 200px;transform:rotate(-9deg);animation:tl 1.6s ease-in-out both}@keyframes tl{from{transform:rotate(0)}}
+.glow{transform-box:fill-box;transform-origin:center;animation:gw 1.2s ease both}@keyframes gw{from{opacity:0}}
+</style>
+
+<script>
+{
+const C={ink:'#1F2733',mut:'#5B6575',t:'#2E7378',tL:'#DCEBEC',b:'#3D5A99',bL:'#DFE5F1',pl:'#5A5390',plL:'#E4E1EE',dc:'#A67A3A',dcL:'#F0E6D3',mac:'#8E5F45',macL:'#EEE1D7',fls:'#9C5A6E',flsL:'#F0E2E6',neu:'#675B8C',neuL:'#E6E2EE',ocl:'#93413A',oclL:'#F0DEDA',tnf:'#A83A3A',il1:'#B7792F',il6:'#557F3C',il17:'#7D4C82',inh:'#66758A',acpa:'#7E2020',rf:'#26354F',rkl:'#9A3530',opg:'#3D6087',mcsf:'#9C8436',bone:'#EFE9DD',boneD:'#BBA985',cart:'#DCE7EC',cartD:'#8EA9B8',tis:'#F8F4F1',skin:'#D9B8A0'};
+let seed=11;const rnd=()=>{seed=seed*16807%2147483647;return (seed-1)/2147483646};
+const f=n=>+(+n).toFixed(1);
+const T=(x,y,t,o={})=>{const a=[].concat(t),s=o.s||22;return `<text x="${x}" y="${y}" font-size="${s}" fill="${o.c||C.ink}" text-anchor="${o.a||'middle'}" font-weight="${o.w||500}">${a.map((l,i)=>`<tspan x="${x}" dy="${i?f(s*1.22):0}"${i===0&&o.b1?' font-weight="700"':''}>${l}</tspan>`).join('')}</text>`};
+const tag=(x,y,w,t,col=C.ink,o={})=>{const a=[].concat(t),s=o.s||20,h=a.length*s*1.22+s*.95,st=o.a==='start';return `<g class="fade" style="animation-delay:${o.d||0}s"><rect x="${x}" y="${y}" width="${w}" height="${f(h)}" rx="4" fill="${o.f||'#FFFFFF'}" stroke="${col}" stroke-width="1.5"/>${T(st?x+16:x+w/2,f(y+s*1.2),a,{s,c:o.c,a:st?'start':'middle',b1:o.b1!==false})}</g>`};
+const P=(inner,d=0,cl='pop')=>`<g class="${cl}" style="animation-delay:${d}s">${inner}</g>`;
+const at=(x,y,s,inner)=>`<g transform="translate(${f(x)} ${f(y)}) scale(${s})">${inner}</g>`;
+const ring=(n,fn)=>Array.from({length:n},(_,i)=>fn(i*2*Math.PI/n,i)).join('');
+const pol=(a,r)=>[f(r*Math.cos(a)),f(r*Math.sin(a))];
+const yab=(x,y,deg,sz,col,sw=4)=>`<g transform="translate(${f(x)} ${f(y)}) rotate(${f(deg)})"><path d="M0 0V${-sz}M0 ${-sz}L${f(-sz*.6)} ${f(-sz*1.65)}M0 ${-sz}L${f(sz*.6)} ${f(-sz*1.65)}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" fill="none"/></g>`;
+const ar=(x1,y1,x2,y2,col=C.ink,o={})=>{const d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d,h=o.h||16,bx=x2-ux*h,by=y2-uy*h,px=-uy*h*.55,py=ux*h*.55;return `<g style="animation-delay:${o.d||0}s" class="fade"><path ${o.dash?'stroke-dasharray="12 9"':'class="dr" pathLength="1"'} d="M${x1} ${y1}L${f(bx)} ${f(by)}" stroke="${col}" stroke-width="${o.w||4}" fill="none"/><polygon class="ah" points="${x2},${y2} ${f(bx+px)},${f(by+py)} ${f(bx-px)},${f(by-py)}" fill="${col}"/></g>`};
+const carr=(x1,y1,cx,cy,x2,y2,col=C.ink,o={})=>{const d=Math.hypot(x2-cx,y2-cy),ux=(x2-cx)/d,uy=(y2-cy)/d,h=16,bx=x2-ux*h,by=y2-uy*h,px=-uy*h*.55,py=ux*h*.55;return `<g class="fade" style="animation-delay:${o.d||0}s"><path ${o.dash?'stroke-dasharray="12 9"':'class="dr" pathLength="1"'} d="M${x1} ${y1}Q${cx} ${cy} ${f(bx)} ${f(by)}" stroke="${col}" stroke-width="${o.w||4}" fill="none"/><polygon class="ah" points="${x2},${y2} ${f(bx+px)},${f(by+py)} ${f(bx-px)},${f(by-py)}" fill="${col}"/></g>`};
+
+/* ---------- celule ---------- */
+const tcellI=(glow)=>`${glow?`<circle r="58" fill="${C.t}" opacity=".12"/>`:''}<circle r="42" fill="${C.tL}" stroke="${C.t}" stroke-width="2"/><circle cx="2" cy="1" r="31" fill="${C.t}"/>${[[-10,-8],[8,-12],[12,8],[-6,12],[0,0],[-16,4]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#fff" opacity=".18"/>`).join('')}`;
+const tcell=(x,y,s=1,g)=>at(x,y,s,tcellI(g));
+const bcellI=()=>`<circle r="40" fill="${C.bL}" stroke="${C.b}" stroke-width="2"/><circle cx="-2" cy="2" r="28" fill="${C.b}"/>${[[-10,-6],[8,-10],[10,10],[-4,12]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#fff" opacity=".18"/>`).join('')}`;
+const bcell=(x,y,s=1)=>at(x,y,s,bcellI());
+const plasmaI=()=>`<ellipse rx="54" ry="38" fill="${C.plL}" stroke="${C.pl}" stroke-width="2"/>${[0,1,2,3].map(i=>`<path d="M${8+i*9} -26Q${22+i*9} 0 ${8+i*9} 26" stroke="${C.pl}" stroke-width="2" fill="none" opacity=".5"/>`).join('')}<circle cx="-24" r="20" fill="${C.pl}"/>${ring(7,a=>{const [x,y]=pol(a,12);return `<circle cx="${f(x-24)}" cy="${y}" r="3.2" fill="#fff" opacity=".85"/>`})}<circle cx="-24" r="3.2" fill="#fff" opacity=".85"/>`;
+const plasma=(x,y,s=1)=>at(x,y,s,plasmaI());
+const dcI=()=>{const n=7;let d=`M${pol(-Math.PI/n,26).join(' ')}`;for(let i=0;i<n;i++){const a=i*2*Math.PI/n;d+=`Q${pol(a,92).join(' ')} ${pol(a+Math.PI/n,26).join(' ')}`}return `<path d="${d}Z" fill="${C.dcL}" stroke="${C.dc}" stroke-width="2" stroke-linejoin="round"/><ellipse rx="18" ry="14" fill="${C.dc}"/>`};
+const dcell=(x,y,s=1)=>at(x,y,s,dcI());
+const macI=()=>{const n=9,rs=[48,40,52,44,50,38,49,43,51];let d=`M${pol(0,rs[0]).join(' ')}`;for(let i=0;i<n;i++){const a=(i+1)*2*Math.PI/n,m=(i+.5)*2*Math.PI/n;d+=`Q${pol(m,(rs[i]+rs[(i+1)%n])/2+8).join(' ')} ${pol(a,rs[(i+1)%n]).join(' ')}`}return `<path d="${d}Z" fill="${C.macL}" stroke="${C.mac}" stroke-width="2"/><path d="M-20 -6Q-14 -22 4 -18Q18 -14 14 0Q6 -6 -2 2Q-6 14 -18 10Q-26 4 -20 -6Z" fill="${C.mac}"/><circle cx="22" cy="18" r="7" fill="#fff" opacity=".6"/><circle cx="26" cy="-20" r="5" fill="#fff" opacity=".6"/><circle cx="-26" cy="22" r="5" fill="#fff" opacity=".6"/>`};
+const mac=(x,y,s=1)=>at(x,y,s,macI());
+const flsI=(rot=0)=>`<g transform="rotate(${rot})"><path d="M-74 0Q-34 -28 0 -24Q34 -28 74 0Q34 28 0 24Q-34 28 -74 0Z" fill="${C.flsL}" stroke="${C.fls}" stroke-width="2"/><ellipse rx="20" ry="11" fill="${C.fls}"/></g>`;
+const fls=(x,y,s=1,r=0)=>at(x,y,s,flsI(r));
+const neuI=()=>`<circle r="34" fill="${C.neuL}" stroke="${C.neu}" stroke-width="2"/>${[[-18,14],[16,16],[20,-14],[-6,-22],[-22,-10],[4,24]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.6" fill="${C.neu}" opacity=".6"/>`).join('')}<path d="M-14 -4Q-6 10 2 2Q8 -8 15 3" stroke="${C.neu}" stroke-width="5" fill="none"/><circle cx="-14" cy="-4" r="8" fill="${C.neu}"/><circle cx="2" cy="2" r="8" fill="${C.neu}"/><circle cx="15" cy="3" r="8" fill="${C.neu}"/>`;
+const neu=(x,y,s=1)=>at(x,y,s,neuI());
+const cup=(x,y,a)=>`<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a*180/Math.PI+90)})"><path d="M-7 -8V0Q0 7 7 0V-8" stroke="${C.ocl}" stroke-width="3.5" fill="none"/></g>`;
+const preI=()=>`${ring(6,a=>{const [x1,y1]=pol(a,32),[x2,y2]=pol(a,42);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C.ocl}" stroke-width="4"/>${cup(x2,y2,a)}`})}<circle r="32" fill="${C.macL}" stroke="${C.mac}" stroke-width="2"/><path d="M-14 -8Q0 -18 14 -8Q6 0 14 8Q0 18 -14 8Q-6 0 -14 -8Z" fill="${C.mac}"/>`;
+const pre=(x,y,s=1)=>at(x,y,s,preI());
+const oclI=()=>`<path d="M-120 0Q-124 -96 0 -100Q124 -96 120 0Z" fill="${C.oclL}" stroke="${C.ocl}" stroke-width="2"/>${[[-60,-40],[-25,-62],[15,-60],[55,-38],[-20,-28],[25,-26]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx="14" ry="10" fill="${C.ocl}"/>`).join('')}<path d="M-110 0${Array.from({length:22},(_,i)=>`Q${-105+i*10} ${i%2?6:-6} ${-100+i*10} 0`).join('')}" stroke="${C.ocl}" stroke-width="3" fill="none"/>`;
+const ocl=(x,y,s=1)=>at(x,y,s,oclI());
+const chonI=(dead)=>dead?`<ellipse rx="28" ry="19" fill="#EEF5F9" stroke="${C.cartD}" stroke-width="2"/>${[[-9,-4],[6,6],[11,-6],[-3,9],[0,-1]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="3.5" fill="#8A94A6"/>`).join('')}`:`<ellipse rx="28" ry="19" fill="#EEF5F9" stroke="${C.cartD}" stroke-width="2"/><ellipse rx="19" ry="12" fill="#8DBFDA"/><circle r="5" fill="#3F7EA6"/>`;
+const chon=(x,y,s=1,d)=>at(x,y,s,chonI(d));
+const person=(x,y,col,s=1,preg)=>at(x,y,s,`<circle cy="-62" r="20" fill="${col}"/><path d="M-26 -34Q0 -42 26 -34L32 30Q0 38 -32 30Z" fill="${col}"/>${preg?`<ellipse cx="22" cy="2" rx="16" ry="20" fill="${col}"/>`:''}<rect x="-24" y="30" width="18" height="44" rx="8" fill="${col}"/><rect x="6" y="30" width="18" height="44" rx="8" fill="${col}"/>`);
+const virus=(x,y,s=1)=>at(x,y,s,`${ring(8,a=>{const [x1,y1]=pol(a,24),[x2,y2]=pol(a,36);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#6A4C93" stroke-width="2"/><circle cx="${x2}" cy="${y2}" r="4.5" fill="#6A4C93"/>`})}<polygon points="${ring(6,a=>pol(a,27).join(',')+' ')}" fill="#D9C8EE" stroke="#6A4C93" stroke-width="2"/>`);
+const bact=(x,y,r,col='#2F7D4F')=>`<rect x="${x-15}" y="${y-6}" width="30" height="12" rx="6" fill="${col}" transform="rotate(${r} ${x} ${y})"/>`;
+const rbc=(x,y,pale)=>`<circle cx="${x}" cy="${y}" r="15" fill="${pale?'#F1B6B6':'#D64545'}"/><circle cx="${x}" cy="${y}" r="6" fill="${pale?'#F8D6D6':'#E57A7A'}"/>`;
+const rankl=(x,y,s=1)=>`<polygon points="${f(x)},${f(y-9*s)} ${f(x-8*s)},${f(y+6*s)} ${f(x+8*s)},${f(y+6*s)}" fill="${C.rkl}" stroke="#6E0A10" stroke-width="1.2"/>`;
+const opg=(x,y)=>`<g><circle cx="${x}" cy="${y}" r="11" fill="${C.opg}"/><path d="M${x-9} ${y-8}L${x-16} ${y-20}M${x+9} ${y-8}L${x+16} ${y-20}" stroke="${C.opg}" stroke-width="5" stroke-linecap="round"/></g>`;
+const mmp=(x,y)=>`<g><path d="M${x} ${y}L${x+11} ${y-6}A12 12 0 1 0 ${x+11} ${y+6}Z" fill="#B5651D"/></g>`;
+const timp=(x,y)=>`<path d="M${x} ${y-12}L${x+11} ${y-7}V${y+2}Q${x+11} ${y+10} ${x} ${y+14}Q${x-11} ${y+10} ${x-11} ${y+2}V${y-7}Z" fill="#4A90C2" stroke="#24597F" stroke-width="2"/>`;
+const vess=(x,y,r=16)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#F4E7E5" stroke="#C0392B" stroke-width="4"/>${rbc(x,y,0).replace(/r="15"/,'r="7"').replace(/r="6"/,'r="2.5"')}`;
+const no=(x,y,r=34)=>`<g class="pop"><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity=".9" stroke="#C1121F" stroke-width="7"/><line x1="${f(x-r*.7)}" y1="${f(y+r*.7)}" x2="${f(x+r*.7)}" y2="${f(y-r*.7)}" stroke="#C1121F" stroke-width="7"/></g>`;
+const burst=(cx,cy,tx,ty,col,n=10,sp=55,d=0,r=6.5)=>Array.from({length:n},(_,i)=>{const px=tx+(rnd()-.5)*2*sp,py=ty+(rnd()-.5)*1.4*sp;return `<circle class="fly" cx="${f(px)}" cy="${f(py)}" r="${r}" fill="${col}" stroke="#fff" stroke-width="1.5" style="--fx:${f(cx-px)}px;--fy:${f(cy-py)}px;animation-delay:${f(d+i*.05)}s"/>`}).join('');
+const yfly=(cx,cy,tx,ty,col,n=6,sp=60,d=0,sz=12)=>Array.from({length:n},(_,i)=>{const px=tx+(rnd()-.5)*2*sp,py=ty+(rnd()-.5)*1.4*sp;return `<g class="fly" style="--fx:${f(cx-px)}px;--fy:${f(cy-py)}px;animation-delay:${f(d+i*.08)}s">${yab(px,py,rnd()*360,sz,col,4)}</g>`}).join('');
+const leg=(x,y,items,s=20)=>{let cx=x;return items.map(([col,l])=>{const g=`<circle cx="${cx+8}" cy="${y-6}" r="8" fill="${col}"/>${T(cx+22,y,l,{a:'start',s,c:col,w:700})}`;cx+=34+l.length*s*.55;return g}).join('')};
+const body=`<g fill="#E8ECF2" stroke="#B9C2CF" stroke-width="3"><circle cx="800" cy="105" r="58"/><path d="M770 158h60v26h-60z"/><path d="M690 190Q800 168 910 190L950 230L1000 470Q1004 492 986 496Q970 498 964 478L920 300L905 380L915 600H685L695 380L680 300L636 478Q630 498 614 496Q596 492 600 470L650 230Z"/></g>`;
+const finger=(x,y,angs,lens,sw)=>{let h=0,px=x,py=y,d=`M${x-150} ${y}L${x} ${y}`;const js=[[x,y]];angs.forEach((a,i)=>{h+=a*Math.PI/180;px+=lens[i]*Math.cos(h);py+=lens[i]*Math.sin(h);d+=`L${f(px)} ${f(py)}`;js.push([px,py])});return `<path d="${d}" stroke="${C.skin}" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${js.slice(0,-1).map(([a,b])=>`<circle cx="${f(a)}" cy="${f(b)}" r="9" fill="#B9775A"/>`).join('')}${sw!=null?`<ellipse class="pop" cx="${f(js[sw][0])}" cy="${f(js[sw][1])}" rx="32" ry="26" fill="#E05A5A" opacity=".45"/>`:''}`};
+const card=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#FFFFFF" stroke="#D3D9E2" stroke-width="1.5"/>`;
+
+/* ---------- elemente noi (LES) ---------- */
+C.pdc='#7B4A8E';C.pdcL='#EDE3F1';C.hcq='#D9731A';C.ifn='#C2185B';C.baff='#2E7D5B';C.gc='#B8860B';C.ic='#7E2020';C.dna='#3D5A99';C.rna='#B7792F';C.plt='#8E6BB0';
+const hcq=(x,y,s=1)=>`<polygon points="${Array.from({length:6},(_,i)=>{const [a1,b1]=pol(i*Math.PI/3+Math.PI/6,9*s);return f(x+a1)+','+f(y+b1)}).join(' ')}" fill="${C.hcq}" stroke="#fff" stroke-width="1.5"/>`;
+const ifn=(x,y,s=1)=>`<polygon points="${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6,r=(i%2?5:11)*s;return f(x+r*Math.cos(a))+','+f(y+r*Math.sin(a))}).join(' ')}" fill="${C.ifn}" stroke="#fff" stroke-width="1"/>`;
+const baff=(x,y,s=1)=>[0,1,2].map(i=>{const a=i*2*Math.PI/3-Math.PI/2;return `<circle cx="${f(x+7*s*Math.cos(a))}" cy="${f(y+7*s*Math.sin(a))}" r="${f(6*s)}" fill="${C.baff}" stroke="#fff" stroke-width="1"/>`}).join('');
+const dnaf=(x,y,s=1,col=C.dna)=>{let a='',b='';for(let i=0;i<=12;i++){const t=i/12,xx=x-22*s+44*s*t,y1=y+7*s*Math.sin(t*2*Math.PI),y2=y-7*s*Math.sin(t*2*Math.PI);a+=(i?'L':'M')+f(xx)+' '+f(y1);b+=(i?'L':'M')+f(xx)+' '+f(y2)}return `<path d="${a}" stroke="${col}" stroke-width="${3*s}" fill="none"/><path d="${b}" stroke="${col}" stroke-width="${3*s}" fill="none" opacity=".6"/>`};
+const rnaf=(x,y,s=1)=>{let a='';for(let i=0;i<=12;i++){const t=i/12;a+=(i?'L':'M')+f(x-22*s+44*s*t)+' '+f(y+8*s*Math.sin(t*3*Math.PI))}return `<path d="${a}" stroke="${C.rna}" stroke-width="${3.5*s}" fill="none" stroke-linecap="round"/>`};
+const tlr=(x,y,deg,col,l)=>`<g transform="translate(${f(x)} ${f(y)}) rotate(${deg})"><path d="M-6 0V-26M6 0V-26M-6 -26Q-14 -40 -4 -46M6 -26Q14 -40 4 -46" stroke="${col}" stroke-width="5" fill="none" stroke-linecap="round"/></g>${l?T(x,y+26,l,{s:15,w:700,c:col}):''}`;
+const pdcI=()=>`<circle r="62" fill="${C.pdcL}" stroke="${C.pdc}" stroke-width="2"/>${[0,1,2,3].map(i=>`<path d="M${10+i*10} -44Q${26+i*10} 0 ${10+i*10} 44" stroke="${C.pdc}" stroke-width="2" fill="none" opacity=".35"/>`).join('')}<circle cx="-24" cy="4" r="24" fill="${C.pdc}"/>`;
+const pdc=(x,y,s=1)=>at(x,y,s,pdcI());
+const apopt=(x,y,s=1)=>at(x,y,s,`<path d="M-40 -6Q-44 -36 -10 -40Q4 -52 20 -38Q46 -36 40 -6Q52 14 30 30Q16 50 -6 38Q-38 44 -36 16Q-52 6 -40 -6Z" fill="#F3EEE6" stroke="#9A8C78" stroke-width="2"/>${[[-12,-8,9],[8,-14,7],[12,8,8],[-6,12,6],[-20,8,5]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}" fill="#6E6152"/>`).join('')}<circle cx="46" cy="-34" r="9" fill="#F3EEE6" stroke="#9A8C78" stroke-width="2"/><circle cx="-48" cy="30" r="7" fill="#F3EEE6" stroke="#9A8C78" stroke-width="2"/>`);
+const icx=(x,y,s=1)=>`<g>${dnaf(x,y+12*s,.8*s)}${yab(x-12*s,y,-25,13*s,C.ic,4*s)}${yab(x+12*s,y,25,13*s,C.ic,4*s)}</g>`;
+const plt=(x,y,s=1)=>`<ellipse cx="${x}" cy="${y}" rx="${f(13*s)}" ry="${f(7*s)}" fill="#D9CCE8" stroke="${C.plt}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${f(2.5*s)}" fill="${C.plt}"/>`;
+const pill=(x,y,s=1,t='200 mg')=>at(x,y,s,`<rect x="-70" y="-30" width="140" height="60" rx="30" fill="#F4F1EA" stroke="#8C7F6A" stroke-width="3"/><line x1="0" y1="-30" x2="0" y2="30" stroke="#8C7F6A" stroke-width="2"/>${T(0,9,t,{s:22,w:700,c:'#5A4E3C'})}`);
+const eye=(x,y,s=1,bull)=>at(x,y,s,`<circle r="110" fill="#E8B07A" stroke="#9C6A3A" stroke-width="3"/><circle cx="-62" cy="-6" r="20" fill="#F6D27A" stroke="#D49A3A" stroke-width="2"/>${[[-62,-6,40,-80],[-62,-6,60,70],[-62,-6,-20,-100],[-62,-6,-10,100]].map(([a,b,c,d])=>`<path d="M${a} ${b}Q${(a+c)/2+30} ${(b+d)/2} ${c} ${d}" stroke="#B2412E" stroke-width="3.5" fill="none"/>`).join('')}${bull?`<circle cx="22" cy="4" r="34" fill="none" stroke="#F3D9B0" stroke-width="12" opacity=".9"/><circle cx="22" cy="4" r="20" fill="#B97A48"/>`:''}<circle cx="22" cy="4" r="9" fill="#8A4F2A"/>`);
+const kidney=(x,y,s=1)=>at(x,y,s,`<path d="M10 -70Q-50 -72 -56 -10Q-60 56 4 70Q48 74 40 30Q24 10 38 -12Q52 -40 10 -70Z" fill="#E9B7AE" stroke="#9E4A3E" stroke-width="3"/><path d="M38 -12Q18 0 38 30" stroke="#9E4A3E" stroke-width="3" fill="none"/>`);
+const nuc=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="40" fill="#F1F3F8" stroke="#8A94A6" stroke-width="3" stroke-dasharray="10 6"/>`;
+const bar=(x,y,w,h,col,lab,val)=>`<rect class="gy" x="${x}" y="${y}" width="${w}" height="${h}" fill="${col}"/>${T(x+w/2,y-12,val,{s:26,w:700,c:col})}${T(x+w/2,700-60+30,lab,{s:18})}`;
+const box2=(x,y,w,h,col,lines,o={})=>`<g class="fade" style="animation-delay:${o.d||0}s"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${o.f||'#FFFFFF'}" stroke="${col}" stroke-width="${o.sw||2.5}"/>${T(x+w/2,y+h/2-((([].concat(lines)).length-1)*(o.s||22)*1.22)/2+(o.s||22)*.35,lines,{s:o.s||22,c:o.c||C.ink,w:o.w||600,b1:o.b1})}</g>`;
+
+/* ---------- scene ---------- */
+const S=[];
+const add=(t,n,bg,steps)=>S.push({t,n,bg,steps});
+
+/* 0 Titlu */
+add('Tratamentul lupusului eritematos sistemic','Tema mea: cum alegem medicamentele în LES pornind de la patogenie. Fiecare preparat lovește o verigă anume; hidroxiclorochina (Plaquenil) este baza pentru toți pacienții.',
+T(800,70,'UNIVERSITATEA DE STAT DE MEDICINĂ ȘI FARMACIE „NICOLAE TESTEMIȚANU”',{s:24,w:700,c:'#04256A'})+`<rect x="700" y="92" width="200" height="5" fill="#ED1C24"/>`+`<text x="800" y="195" font-size="64" fill="#04256A" text-anchor="middle" font-weight="700" font-family="Cambria,Tinos,Georgia,serif">Tratamentul lupusului eritematos sistemic</text>`+T(800,250,'Hidroxiclorochina (Plaquenil) și terapiile țintite pe verigile patogeniei',{s:28,c:C.mut})+T(800,640,'Nazaria Marius · anul IV, grupa M-2338',{s:22,c:'#04256A',w:700})+`<text x="800" y="682" font-size="20" fill="#04256A" text-anchor="middle" font-style="italic" font-family="Cambria,Tinos,Georgia,serif">Lucendo aliis ego ipse ardeo</text>`,
+[{g:P(apopt(200,440,.8))+ar(260,440,370,440,C.ink,{d:.2})+P(pdc(440,440,.7),.25)+ar(500,440,600,440,C.ink,{d:.4})+P(tcell(660,440,.8),.45)+ar(710,440,810,440,C.ink,{d:.6})+P(bcell(860,440,.8),.65)+ar(910,440,1010,440,C.ink,{d:.8})+P(plasma(1080,440,.8),.85)+ar(1135,440,1235,440,C.ink,{d:1})+P(kidney(1320,440,.75),1.05)
++T(200,540,'apoptoză',{s:20})+T(440,540,'celulă dendritică',{s:20})+T(660,540,'limfocit T',{s:20})+T(860,540,'limfocit B',{s:20})+T(1080,540,'plasmocit',{s:20})+T(1320,540,'organul-țintă',{s:20})
++[[200,'fotoprotecție'],[440,'HCQ, anifrolumab'],[660,'GCS, MMF, ICN'],[860,'belimumab, anti-CD20'],[1080,'CYC, GCS'],[1320,'IECA, iSGLT2']].map(([x,l],i)=>tag(x-95,355,190,l,i===1?C.hcq:'#04256A',{s:16,d:1.2+i*.15})).join(''),
+c:'Lanțul LES (lupusului eritematos sistemic): apoptoză → celula dendritică produce interferon → limfocitul T → limfocitul B → plasmocit și autoanticorpi → leziunea organului. Deasupra fiecărei verigi – medicamentul care o blochează. Atinge dreapta planșei pentru pasul următor.'}]);
+
+/* 1 Cercul vicios */
+const CV=[[800,120],[1130,260],[1010,560],[590,560],[470,260]];
+const cvI=[apopt(800,120,.75),dnaf(1105,250,1.2)+rnaf(1160,280,1),pdc(1010,560,.65),tcell(560,560,.6)+bcell(630,560,.6),plasma(470,260,.6)+yab(530,280,20,13,C.ic,4)];
+const cvL=[['1. Apoptoză','UV, infecții, clearance slab'],['2. Autoantigene','ADN, ARN, nucleozomi'],['3. pDC: TLR7, TLR9','→ interferon alfa'],['4. Limfocitele T și B','activare, cooperare'],['5. Autoanticorpi','complexe imune → leziune']];
+const cvA=i=>{const [a,b]=CV[i],[c,d]=CV[(i+1)%5],dx=c-a,dy=d-b,L=Math.hypot(dx,dy);return carr(a+dx/L*120,b+dy/L*95,(a+c)/2+(d-b)*.18,(b+d)/2-(c-a)*.18,c-dx/L*120,d-dy/L*95,'#9AA3B2',{w:5})};
+add('Patogenia: cercul vicios','Cercul se autoîntreține: leziunea produsă de complexele imune omoară celule, deci apar noi autoantigene. De aceea tratamentul trebuie să rupă cercul în mai multe puncte.','',
+CV.map(([x,y],i)=>({g:P(cvI[i])+T(x,y+(i===0?95:i===2||i===3?95:90),cvL[i],{s:21,b1:1,c:i===2?C.pdc:C.ink})+cvA(i),
+c:[ 'Veriga 1: crește apoptoza (sub acțiunea UV, a infecțiilor), iar macrofagele elimină prost resturile celulare.',
+'Veriga 2: ADN-ul, ARN-ul și nucleozomii din celulele moarte devin autoantigene persistente.',
+'Veriga 3: celulele dendritice plasmocitoide (pDC) recunosc acizii nucleici prin TLR7 și TLR9 (receptori toll-like) și produc masiv interferon alfa.',
+'Veriga 4: interferonul activează limfocitele T și B; LT ajută LB prin CD40L și citokine.',
+'Veriga 5: plasmocitele produc autoanticorpi (anti-ADNdc, anti-Sm); complexele imune se depun în rinichi, piele, vase – și cercul se reia.'][i]})));
+
+/* 2 Harta tintelor */
+const HT=[[800,30,'Fotoprotecție','#04256A'],[1400,260,'HCQ (Plaquenil)',C.hcq],[1330,560,'HCQ · anifrolumab',C.ifn],[270,560,'GCS · MMF · AZA · ICN',C.t],[200,260,'belimumab · anti-CD20 · CYC',C.b]];
+add('Harta țintelor terapeutice','Aceeași schemă, acum cu medicamentele: observați că HCQ apare în două puncte, și de aceea este baza tratamentului.',CV.map(([x,y],i)=>P(cvI[i],0,'fade')+T(x,y+90,cvL[i][0],{s:20,c:C.mut})+cvA(i)).join(''),
+HT.map(([x,y,l,col],i)=>({g:P(`<rect x="${x-190}" y="${y-24}" width="380" height="50" rx="25" fill="#fff" stroke="${col}" stroke-width="4"/>`+T(x,y+9,l,{s:22,w:700,c:col})),
+c:['Fotoprotecția (cremă SPF ≥ 50, haine) scade apoptoza indusă de UV în piele – prima verigă.',
+'Hidroxiclorochina împiedică acizii nucleici să activeze receptorii TLR7 și TLR9 din endozom.',
+'Interferonul: HCQ îi scade producția, iar anifrolumab îi blochează receptorul (IFNAR1).',
+'Limfocitele T: GCS (glucocorticoizii), MMF (micofenolat mofetil), AZA (azatioprina) și ICN (inhibitorii de calcineurină) le opresc activarea și proliferarea.',
+'Limfocitele B și plasmocitele: belimumab (anti-BAFF), rituximab și obinutuzumab (anti-CD20), CYC (ciclofosfamida).'][i]})));
+
+/* 3 Plaquenil farmacologia */
+add('Plaquenil: farmacologia','Rețineți trei cifre: comprimat 200 mg, efect după 6–12 săptămâni, înjumătățire 40–50 de zile – de aceea efectul vine lent și dispare lent.','',
+[{g:P(pill(260,170,1.3))+T(260,270,['Hidroxiclorochină sulfat','4-aminochinolină'],{s:22,b1:1}),c:'Plaquenil = hidroxiclorochină sulfat, comprimate de 200 mg. Este o 4-aminochinolină, derivat hidroxilat al clorochinei, mai puțin toxic pentru retină.'},
+{g:`<path class="dr" pathLength="1" d="M560 300L620 300Q700 300 760 160L1000 150L1500 150" stroke="${C.hcq}" stroke-width="6" fill="none"/>`+`<line class="fade" x1="560" y1="300" x2="1520" y2="300" stroke="${C.mut}" stroke-width="2"/>`+[['0',560],['6 săpt.',740],['12 săpt.',880],['3–6 luni',1100]].map(([l,x])=>T(x,330,l,{s:18,c:C.mut})).join('')+tag(620,40,380,['Efectul clinic: după 6–12 săptămâni'],C.hcq,{s:20,d:.6})+tag(1020,40,340,['Echilibru: după 3–6 luni'],C.hcq,{s:20,d:.8}),
+c:'Debutul este lent: efectul clinic apare după 6–12 săptămâni, iar concentrația de echilibru – după 3–6 luni. Nu se judecă eficiența mai devreme.'},
+{g:tag(560,400,300,['T½ ≈ 40–50 de zile'],C.ink,{s:22})+tag(900,400,300,['Biodisponibilitate','~ 70–80 %'],C.ink,{s:22,d:.15})+tag(1240,400,300,['Eliminare renală','doza ↓ în BCR'],C.ink,{s:22,d:.3}),
+c:'Timpul de înjumătățire este foarte lung (~40–50 de zile); se absoarbe bine oral și se elimină prin rinichi – în boala cronică de rinichi doza se reduce.'},
+{g:P(eye(220,560,.55))+P(at(440,560,1,`<rect x="-60" y="-50" width="120" height="100" rx="8" fill="${C.skin}" stroke="#9C6A3A" stroke-width="2"/>`+[[-30,-20],[10,10],[30,-25],[-20,25]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="6" fill="#6B4A2E"/>`).join('')),.1)+P(at(680,560,1,`<circle r="55" fill="#F4ECF6" stroke="${C.pdc}" stroke-width="2"/><circle cx="-10" cy="-5" r="20" fill="#FBE3CF" stroke="${C.hcq}" stroke-width="2"/>${hcq(-14,-8,.7)}${hcq(-4,2,.7)}<circle cx="22" cy="20" r="13" fill="#FBE3CF" stroke="${C.hcq}" stroke-width="2"/>${hcq(22,20,.7)}`),.2)
++T(220,665,'retina',{s:20})+T(440,665,'pielea',{s:20})+T(680,665,'lizozomii',{s:20})+tag(820,520,700,['Se acumulează în țesuturile cu melanină și în lizozomi:','de aici efectul pe piele și toxicitatea retiniană'],C.hcq,{s:21,d:.4}),
+c:'Volumul de distribuție este uriaș: medicamentul se acumulează în țesuturile bogate în melanină (retina, pielea) și în lizozomi – explicația atât a efectului, cât și a toxicității.'}]);
+
+/* 4 Mecanism 1: lizozomul */
+const apcBg=`<ellipse cx="560" cy="380" rx="470" ry="270" fill="${C.dcL}" stroke="${C.dc}" stroke-width="3"/>`+`<ellipse cx="300" cy="420" rx="110" ry="80" fill="${C.dc}" opacity=".85"/>`+T(300,428,'nucleu',{s:22,c:'#fff',w:700})+T(560,140,'Celula prezentatoare de antigen (macrofag, celulă dendritică)',{s:22,w:700,c:C.dc});
+add('Plaquenil: lizozomul și prezentarea antigenului','Primul mecanism, fizico-chimic: HCQ este o bază slabă și „neutralizează” acidul din lizozomi. Fără mediu acid, enzimele nu taie autoantigenele în peptide.',apcBg,
+[{g:P(`<circle cx="700" cy="380" r="95" fill="#FBE3CF" stroke="${C.hcq}" stroke-width="3"/>`)+T(700,320,'lizozom',{s:20,w:700,c:C.hcq})+T(700,395,'pH 4,5',{s:34,w:700,c:'#B03A2E'})+P([[650,440],[740,440],[700,460]].map(([a,b])=>`<path d="M${a-10} ${b}h20" stroke="#B03A2E" stroke-width="6"/>`).join(''),.2),
+c:'În mod normal, lizozomul are pH acid (~4,5); enzimele lui (catepsinele) taie autoantigenele în peptide.'},
+{g:Array.from({length:7},(_,i)=>`<g class="fly" style="--fx:${f(420-640-i*12)}px;--fy:${f(-180+i*20)}px;animation-delay:${f(i*.1)}s">${hcq(640+(i%3)*45,350+Math.floor(i/3)*35)}</g>`).join('')+P(`<rect x="625" y="362" width="150" height="48" fill="#FBE3CF"/>`+T(700,400,'pH ↑ 6',{s:34,w:700,c:C.hcq}),.8)+tag(1080,240,460,['HCQ = bază slabă: intră în lizozom,','se protonează și rămâne „prinsă”'],C.hcq,{s:21,d:.4}),
+c:'HCQ pătrunde în lizozom, se protonează și rămâne captivă acolo; pH-ul crește spre 6. Enzimele dependente de acid nu mai lucrează.'},
+{g:P(`<path d="M790 380L880 380" stroke="${C.mut}" stroke-width="4" stroke-dasharray="8 6"/>`)+P(`<g transform="translate(930 380)"><path d="M-16 30V-18Q-16 -30 0 -30Q16 -30 16 -18V30" stroke="${C.b}" stroke-width="8" fill="none"/></g>`,.2)+T(930,450,'MHC II gol',{s:20,w:700,c:C.b})+no(930,355,42),
+c:'Fără peptide procesate, moleculele MHC II (complexul major de histocompatibilitate de clasa II) ajung goale la suprafața celulei.'},
+{g:P(tcell(1320,420,1))+ar(1000,400,1240,420,C.mut,{dash:1})+no(1320,420,58)+tag(1130,540,400,['Limfocitul T CD4+ nu se activează'],C.t,{s:21,d:.3}),
+c:'Rezultatul: limfocitul T CD4+ nu primește semnalul antigenic și nu se activează – deci nu mai ajută limfocitul B să producă autoanticorpi.'}]);
+
+/* 5 Mecanism 2: TLR7/9 in pDC */
+const pdcBg=`<ellipse cx="640" cy="380" rx="560" ry="280" fill="${C.pdcL}" stroke="${C.pdc}" stroke-width="3"/>`+`<ellipse cx="380" cy="470" rx="130" ry="90" fill="${C.pdc}" opacity=".85"/>`+T(380,478,'nucleu',{s:22,c:'#fff',w:700})+T(640,130,'Celula dendritică plasmocitoidă (pDC)',{s:24,w:700,c:C.pdc})+`<ellipse cx="820" cy="320" rx="170" ry="110" fill="#fff" stroke="${C.pdc}" stroke-width="3"/>`+T(820,230,'endozom',{s:20,w:700,c:C.pdc})+tlr(740,410,0,C.dna,'TLR9')+tlr(900,410,0,C.rna,'TLR7');
+add('Plaquenil: blocul TLR7 și TLR9','Mecanismul-cheie în LES. Complexele imune cu ADN și ARN propriu sunt „înghițite” de pDC; în endozom ar activa TLR7 și TLR9. HCQ se interpune.',pdcBg,
+[{g:P(icx(1400,250,1.4))+ar(1360,270,1000,300,C.ic,{d:.2})+P(dnaf(780,300,1)+rnaf(870,290,1),.6)+tag(1220,380,360,['Complexe imune cu ADN și ARN','intră prin receptorul FcγRIIa'],C.ic,{s:20,d:.3}),
+c:'Complexele imune (autoanticorp + ADN sau ARN din celule moarte) se leagă de receptorul FcγRIIa al pDC și ajung în endozom.'},
+{g:P(`<path d="M740 370L770 310" stroke="${C.dna}" stroke-width="4" stroke-dasharray="6 5"/><path d="M900 370L875 300" stroke="${C.rna}" stroke-width="4" stroke-dasharray="6 5"/>`)+ar(640,460,520,560,C.ink,{d:.3})+T(520,600,'IRF7 → gene IFN',{s:20,w:700,c:C.pdc})+burst(520,560,240,250,C.ifn,9,70,.6,7)+T(240,180,'interferon α',{s:24,w:700,c:C.ifn}),
+c:'Normal: ADN-ul activează TLR9, ARN-ul – TLR7; prin factorul IRF7 se pornesc genele interferonului, iar pDC eliberează cantități uriașe de IFN-α.',clear:0},
+{g:Array.from({length:8},(_,i)=>`<g class="fly" style="--fx:${f(-300+i*10)}px;--fy:${f(-150)}px;animation-delay:${f(i*.08)}s">${hcq(745+(i%4)*45,280+Math.floor(i/4)*40)}</g>`).join('')+no(740,350,30)+no(900,350,30)+tag(1050,520,480,['HCQ se leagă de acizii nucleici și ridică pH-ul:','TLR7 și TLR9 nu mai sunt activați'],C.hcq,{s:20,d:.4}),
+c:'HCQ se acumulează în endozom, ridică pH-ul (receptorii au nevoie de mediu acid) și se leagă direct de ADN și ARN, mascându-le. TLR7 și TLR9 rămân inactivi.'},
+{g:no(240,250,70)+tag(60,330,360,['Producția de IFN-α scade'],C.ifn,{s:22,d:.2})+tag(60,600,420,['În plus: inhibă calea cGAS–STING','(senzorul de ADN din citoplasmă)'],C.pdc,{s:19,d:.4}),
+c:'Rezultatul: scade producția de interferon alfa – „motorul” lupusului. Suplimentar, HCQ inhibă calea cGAS–STING, senzorul ADN-ului din citoplasmă.'}]);
+
+/* 6 Mecanism 3: citokine si vase */
+add('Plaquenil: citokinele, trombocitele, metabolismul','Efectele „extraimune” explică de ce HCQ scade trombozele și riscul cardiovascular – motiv în plus să nu fie oprit niciodată fără indicație.','',
+[{g:P(mac(260,300,1.1))+burst(260,300,520,260,C.tnf,6,60,.3,8)+burst(260,300,520,330,C.il6,6,60,.5,8)+no(520,300,70)+T(260,430,'macrofag',{s:20})+tag(150,470,440,['↓ IL-1, IL-6, TNF-α, IFN-γ'],C.tnf,{s:21,d:.6}),
+c:'În macrofage și limfocite scade sinteza citokinelor proinflamatoare: IL-1, IL-6, TNF-α (factorul de necroză tumorală) și IFN-γ.'},
+{g:`<rect class="fade" x="700" y="120" width="420" height="50" fill="#F4E7E5" stroke="#C0392B" stroke-width="3"/>`+T(910,105,'endoteliu',{s:20,c:'#C0392B'})+P([0,1,2,3,4].map(i=>plt(760+i*80,220+(i%2)*25,1.4)).join(''),.2)+no(910,230,60)+tag(700,300,420,['Antiagregant: scade agregarea','trombocitelor'],C.plt,{s:20,d:.4}),
+c:'Efect antiagregant: scade agregarea trombocitelor și formarea trombilor.'},
+{g:`<rect class="fade" x="1200" y="120" width="340" height="50" fill="#F4E7E5" stroke="#C0392B" stroke-width="3"/>`+P(Array.from({length:8},(_,i)=>`<circle cx="${1222+i*42}" cy="112" r="11" fill="#4A90C2" stroke="#fff" stroke-width="1.5"/>`).join(''),.2)+P([0,1].map(i=>yab(1290+i*150,250,0,22,C.ic,5)).join(''),.3)+ar(1370,230,1370,180,C.ic,{d:.4,dash:1})+tag(1180,300,380,['Reface „scutul” de anexină A5','distrus de aPL'],'#4A90C2',{s:20,d:.5}),
+c:'În sindromul antifosfolipidic, anticorpii aPL desfac „scutul” anticoagulant de anexină A5 de pe endoteliu; HCQ îl reface.'},
+{g:tag(700,470,400,['↓ LDL, colesterol total'],C.t,{s:22})+tag(1150,470,400,['↓ glicemie (↓ degradarea insulinei)'],C.t,{s:22,d:.2})+tag(700,570,850,['Rezultat: mai puține tromboze și evenimente cardiovasculare'],C.ink,{s:22,d:.4}),
+c:'Efecte metabolice: scad LDL și glicemia (prin încetinirea degradării insulinei). Toate acestea protejează vasele.'}]);
+
+/* 7 Dovezi clinice */
+add('Plaquenil: ce dovezi există','Datele care susțin regula „HCQ la toți”: oprirea crește riscul de puseu de 2,5 ori, iar la gravidele anti-Ro+ scade recurența blocului cardiac congenital.','',
+[{g:`<line class="fade" x1="120" y1="560" x2="700" y2="560" stroke="${C.mut}" stroke-width="2"/>`+`<rect class="gy" x="200" y="420" width="140" height="140" fill="${C.t}"/>`+`<rect class="gy" x="460" y="210" width="140" height="350" fill="${C.ocl}" style="animation-delay:.3s"/>`+T(270,400,'1×',{s:30,w:700,c:C.t})+T(530,190,'2,5×',{s:30,w:700,c:C.ocl})+T(270,595,'continuă HCQ',{s:20})+T(530,595,'oprește HCQ',{s:20})+T(410,90,['Riscul de puseu','(Studiul Canadian, 1991)'],{s:24,b1:1}),
+c:'Studiul Canadian (1991): pacienții la care HCQ a fost înlocuită cu placebo au avut un risc de puseu de 2,5 ori mai mare.'},
+{g:`<line class="fade" x1="880" y1="560" x2="1460" y2="560" stroke="${C.mut}" stroke-width="2"/>`+`<rect class="gy" x="960" y="290" width="140" height="270" fill="${C.ocl}"/>`+`<rect class="gy" x="1220" y="450" width="140" height="110" fill="${C.t}" style="animation-delay:.3s"/>`+T(1030,270,'~ 18 %',{s:30,w:700,c:C.ocl})+T(1290,430,'~ 7 %',{s:30,w:700,c:C.t})+T(1030,595,'fără HCQ',{s:20})+T(1290,595,'cu HCQ',{s:20})+T(1170,90,['Recurența blocului AV congenital','(studiul PATCH, mame anti-Ro+)'],{s:24,b1:1}),
+c:'Studiul PATCH: la mamele anti-Ro+ cu un copil afectat anterior, HCQ a scăzut recurența blocului atrioventricular congenital de la ~18 % la ~7 %.'},
+{g:tag(120,630,1360,['De asemenea: ↓ leziunile acumulate (indicele SDI), ↓ progresia nefritei, ↑ răspunsul la MMF, ↑ supraviețuirea'],C.ink,{s:21}),
+c:'În plus, HCQ scade acumularea leziunilor ireversibile, întârzie nefrita, crește răspunsul la micofenolat și crește supraviețuirea.'}]);
+
+/* 8 Doza si retina */
+add('Plaquenil: doza și retina','Regula dozei este simplă: maximum 5 mg/kg/zi din greutatea reală. Toxicitatea retiniană e rară la această doză, dar ireversibilă – de aceea screeningul.','',
+[{g:P(person(170,230,'#04256A',1.3))+T(170,360,'60 kg',{s:28,w:700})+T(330,240,'×',{s:44,w:700,c:C.mut})+tag(380,190,220,['5 mg/kg/zi'],C.hcq,{s:26})+T(650,240,'=',{s:44,w:700,c:C.mut})+P(pill(820,225,1,'300 mg/zi'),.3)+T(560,350,'(200 mg și 400 mg în zile alternative)',{s:20,c:C.mut}),
+c:'Doza: ≤ 5 mg/kg/zi din greutatea reală (EULAR 2023). Exemplu: 60 kg → 300 mg/zi, adică 200 și 400 mg în zile alternative.'},
+{g:P(eye(1180,230,1,0))+T(1180,375,'retină normală',{s:20}),c:'Retina normală: macula în centru, fără modificări.'},
+{g:P(eye(1420,230,1,1))+T(1420,375,'maculopatie „în ochi de bou”',{s:20,w:700,c:'#B03A2E'}),c:'Toxicitatea avansată: inel de depigmentare în jurul foveei – maculopatia „în ochi de bou” (bull’s eye). Este ireversibilă.'},
+{g:`<line class="fade" x1="140" y1="560" x2="1500" y2="560" stroke="${C.ink}" stroke-width="4"/>`+[[140,'start'],[400,'anul 1'],[800,'anul 5'],[1000,'6'],[1200,'7'],[1400,'8 …']].map(([x,l],i)=>`<circle class="pop" cx="${x}" cy="560" r="${i===1||i>=3?14:8}" fill="${i===1||i>=3?C.hcq:C.ink}" style="animation-delay:${i*.12}s"/>`+T(x,600,l,{s:20})).join('')+tag(250,450,420,['Examen inițial în primul an'],C.hcq,{s:20,d:.3})+tag(900,450,560,['Apoi anual după 5 ani (mai devreme la risc)'],C.hcq,{s:20,d:.5})+T(800,660,'OCT (tomografie în coerență optică) · perimetrie automată 10-2 · autofluorescență',{s:20,c:C.mut}),
+c:'Screening: examen oftalmologic inițial în primul an, apoi anual după 5 ani de tratament – mai devreme la factori de risc (doză > 5 mg/kg, boală renală, tamoxifen, boli maculare). Metode: OCT, perimetrie 10-2, autofluorescență.'}]);
+
+/* 9 GCS */
+const gcBg=`<ellipse cx="560" cy="380" rx="480" ry="280" fill="${C.tL}" stroke="${C.t}" stroke-width="3"/>`+nuc(560,330,380,250)+T(750,370,'nucleu',{s:22,w:700,c:C.mut});
+add('Glucocorticoizii','Glucocorticoizii acționează repede și pe toate celulele imune, dar toxicitatea depinde de doză. EULAR 2023: puls-terapie pentru formele grave, apoi doza cea mai mică posibilă, cu oprire.',gcBg,
+[{g:Array.from({length:5},(_,i)=>`<g class="fly" style="--fx:${f(-300)}px;--fy:${f(-40+i*10)}px;animation-delay:${f(i*.1)}s"><rect x="${f(160+i*40)}" y="${f(250+(i%2)*30)}" width="22" height="22" rx="3" fill="${C.gc}" transform="rotate(45 ${f(171+i*40)} ${f(261+(i%2)*30)})"/></g>`).join('')+P(`<path d="M300 300Q310 270 340 280Q360 300 340 320Q310 330 300 300Z" fill="#E9D7A8" stroke="${C.gc}" stroke-width="3"/>`,.5)+T(330,350,'GC + receptor',{s:18,w:700,c:C.gc}),
+c:'Glucocorticoidul trece prin membrană și se leagă de receptorul citoplasmatic (GR).'},
+{g:ar(370,300,620,400,C.gc,{d:.1})+P(`<rect x="640" y="420" width="90" height="44" rx="6" fill="#fff" stroke="${C.ocl}" stroke-width="3"/>`+T(685,450,'NF-κB',{s:18,w:700,c:C.ocl})+`<rect x="760" y="420" width="80" height="44" rx="6" fill="#fff" stroke="${C.ocl}" stroke-width="3"/>`+T(800,450,'AP-1',{s:18,w:700,c:C.ocl}),.4)+no(685,400,20)+no(800,400,20)+tag(1110,200,440,['Mecanism genomic: blochează','NF-κB și AP-1 → ↓ IL-1, IL-2, IL-6,','TNF; ↓ limfocite, monocite'],C.gc,{s:20,d:.5}),
+c:'Complexul intră în nucleu și blochează factorii de transcripție NF-κB și AP-1: scade producția de IL-1, IL-2, IL-6, TNF; scad limfocitele, monocitele, eozinofilele.'},
+{g:tag(1110,380,440,['Doze mari: și efect negenomic,','membranar, în minute'],C.gc,{s:20}),c:'La doze mari apare și un efect negenomic, rapid, prin membrană – baza puls-terapiei.'},
+{g:tag(1110,500,440,['Puls: metilprednisolon 125–1000','mg/zi, 1–3 zile','Întreținere: ≤ 5 mg/zi, apoi oprire'],C.ocl,{s:20}),
+c:'Puls-terapia: metilprednisolon 125–1000 mg/zi, 1–3 zile (nefrită, neurolupus, vasculită, citopenii severe). Întreținere: ≤ 5 mg/zi prednisolon, cu tentativă de oprire (EULAR 2023).'},
+{g:tag(100,670-20,1400,['Toxicitate: HTA, hiperglicemie, osteoporoză, necroză aseptică, cataractă, glaucom, ateroscleroză, infecții'],C.ocl,{s:20,f:'#FBEFEE'}),
+c:'Toxicitatea crește cu doza cumulativă: HTA, hiperglicemie, osteoporoză, necroză aseptică de cap femural, cataractă, glaucom, ateroscleroză, infecții.'}]);
+
+/* 10 Imunosupresoare */
+const isBg=`<ellipse cx="800" cy="370" rx="720" ry="300" fill="${C.tL}" stroke="${C.t}" stroke-width="3"/>`+T(800,100,'Limfocitul activat care se divide',{s:24,w:700,c:C.t})+nuc(950,260,520,230)+T(1210,300,'ADN',{s:22,w:700,c:C.mut})+dnaf(1150,380,2.4)+dnaf(1300,420,2);
+add('Imunosupresoarele clasice: unde lovesc','Toate țintesc limfocitul care proliferează: fie îi taie „materia primă” pentru ADN (purine, folați), fie îi lezează ADN-ul, fie îi opresc semnalul de activare (IL-2).',isBg,
+[{g:box2(160,160,250,60,C.t,'IMP',{s:24,w:700,c:C.t})+ar(410,190,560,190,C.t)+box2(560,160,250,60,C.t,'GMP → ADN',{s:24,w:700,c:C.t})+tag(330,240,300,['enzima IMPDH'],C.t,{s:18})+no(485,190,30)+tag(160,300,650,['MMF (micofenolat): inhibă IMPDH → lipsa de guanozină;','limfocitele, fără cale de rezervă, nu se mai divid'],C.pl,{s:19,d:.3}),
+c:'MMF (micofenolat mofetil) inhibă enzima IMPDH (inozin-monofosfat dehidrogenaza): limfocitele nu mai sintetizează guanozină și nu se divid. Prima linie în nefrita lupică.'},
+{g:tag(160,410,650,['AZA (azatioprina): analog purinic fals → ADN defect','MTX (metotrexat): antifolat, ↑ adenozina antiinflamatoare'],C.b,{s:19}),
+c:'AZA (azatioprina) este un analog purinic – se încorporează și blochează sinteza ADN; se testează TPMT. MTX (metotrexatul) este antifolat și eliberează adenozină antiinflamatoare – util pe piele și articulații.'},
+{g:Array.from({length:5},(_,i)=>`<path class="pop" d="M${1040+i*45} 360V400" stroke="#B03A2E" stroke-width="6" style="animation-delay:${i*.1}s"/>`).join('')+tag(950,520,520,['CYC (ciclofosfamida): alchilant – leagă','catenele ADN → moartea limfocitelor T și B'],C.ocl,{s:19,d:.3}),
+c:'CYC (ciclofosfamida) este un agent alchilant: „coase” catenele de ADN, iar limfocitele T și B care se divid mor. Rezervată formelor severe (nefrită, neurolupus).'},
+{g:box2(160,520,180,56,C.il17,'Calcineurina',{s:20,w:700,c:C.il17})+ar(340,548,450,548,C.il17)+box2(450,520,130,56,C.il17,'NFAT',{s:20,w:700,c:C.il17})+ar(580,548,690,548,C.il17)+box2(690,520,120,56,C.il17,'IL-2',{s:20,w:700,c:C.il17})+no(395,548,28)+tag(160,600,650,['ICN: ciclosporină, tacrolimus, voclosporină – opresc semnalul de activare'],C.il17,{s:18,d:.3}),
+c:'ICN (inhibitorii de calcineurină) – ciclosporină, tacrolimus, voclosporină – blochează calcineurina; factorul NFAT nu intră în nucleu, nu se produce IL-2, LT nu se activează. În rinichi stabilizează și podocitul, scăzând rapid proteinuria.'}]);
+
+/* 11 Belimumab */
+add('Ținta: BAFF – supraviețuirea limfocitului B','BAFF este „hrana” limfocitului B. În LES este crescut și ține în viață limfocitele B autoreactive care altfel ar muri. Belimumab îl capturează.','',
+[{g:P(mac(250,330,1.2))+burst(250,330,560,320,C.baff,0,0)+[[480,260],[540,330],[600,280],[520,400],[620,380]].map(([x,y],i)=>`<g class="fly" style="--fx:${250-x}px;--fy:${330-y}px;animation-delay:${i*.1}s">${baff(x,y,1.5)}</g>`).join('')+T(250,450,'celulă mieloidă',{s:20})+T(560,470,'BAFF (BLyS)',{s:22,w:700,c:C.baff}),
+c:'Celulele mieloide (monocite, celule dendritice) produc BAFF (BLyS – stimulatorul limfocitelor B), crescut în LES.'},
+{g:P(bcell(1000,330,1.5))+`<g class="fade">${[[-60,-20],[-50,40],[60,-30],[55,35]].map(([a,b])=>`<path d="M${1000+a} ${330+b}l${a>0?14:-14} ${b>0?8:-8}" stroke="${C.baff}" stroke-width="6"/>`).join('')}</g>`+ar(660,330,920,330,C.baff,{d:.3})+T(1000,450,'limfocit B autoreactiv',{s:20})+tag(860,500,300,['supraviețuiește'],C.baff,{s:20,d:.5}),
+c:'BAFF se leagă de receptorii limfocitului B (BAFF-R) și îl salvează de la apoptoză: supraviețuiesc și clonele autoreactive.'},
+{g:[[480,260],[540,330],[600,280],[520,400],[620,380]].map(([x,y],i)=>P(yab(x+18,y+24,200,16,C.b,5),.1*i)).join('')+no(800,330,48)+tag(380,560,480,['Belimumab: anticorp anti-BAFF solubil'],C.b,{s:22,d:.3}),
+c:'Belimumab este un anticorp monoclonal uman care leagă BAFF solubil; BAFF nu mai ajunge la limfocitul B.'},
+{g:P(`<g transform="translate(1000 330)"><circle r="62" fill="#EEF0F4" stroke="#9AA3B2" stroke-width="3" stroke-dasharray="8 6"/></g>`)+tag(1180,250,380,['LB naive și tranziționale mor','↓ plasmablaste, ↓ anti-ADNdc','↑ C3, C4'],C.b,{s:20,d:.3})+tag(1180,420,380,['10 mg/kg i.v. sau 200 mg s.c.','LES activ, seropozitiv; nefrită'],C.ink,{s:20,d:.5}),
+c:'Fără BAFF, limfocitele B naive și tranziționale mor; scad plasmablastele și anti-ADNdc, crește complementul. Doza: 10 mg/kg i.v. (zilele 0, 14, 28, apoi la 4 săptămâni) sau 200 mg s.c. săptămânal. Indicații: LES activ seropozitiv, nefrita lupică.'}]);
+
+/* 12 anti-CD20 */
+add('Ținta: CD20 – depleția limfocitelor B','Anti-CD20 distrug limfocitele B, dar nu și plasmocitele cu viață lungă: de aceea anti-ADNdc nu dispar imediat.','',
+[{g:[[260,250],[420,320],[300,420]].map(([x,y],i)=>P(bcell(x,y,1)+[0,1,2,3,4,5].map(j=>{const a=j*Math.PI/3,[px,py]=pol(a,44);return `<rect x="${f(x+px-5)}" y="${f(y+py-5)}" width="10" height="10" fill="${C.b}" transform="rotate(${j*60} ${f(x+px)} ${f(y+py)})"/>`}).join(''),i*.15)).join('')+T(330,520,'limfocite B (CD20+)',{s:22,w:700,c:C.b}),
+c:'Limfocitele B exprimă CD20 pe suprafață – de la stadiul pre-B până la limfocitul de memorie.'},
+{g:[[260,250],[420,320],[300,420]].map(([x,y],i)=>P(yab(x+46,y-40,40,16,'#B03A2E',5)+yab(x-46,y+40,220,16,'#B03A2E',5),.1*i)).join('')+tag(560,200,420,['Rituximab – tip I, chimeric:','liză prin complement'],'#B03A2E',{s:20,d:.2})+tag(560,320,420,['Obinutuzumab – tip II, umanizat:','citotoxicitate celulară, depleție','mai profundă, și în țesuturi'],'#B03A2E',{s:20,d:.4}),
+c:'Rituximab (tip I) distruge LB mai ales prin complement; obinutuzumab (tip II, glicoinginerit) – prin celulele NK și macrofage, cu depleție mai profundă, inclusiv în ganglioni și rinichi.'},
+{g:[[260,250],[420,320],[300,420]].map(([x,y],i)=>`<g class="fade" style="animation-delay:${.1*i}s"><circle cx="${x}" cy="${y}" r="44" fill="#EEF0F4" stroke="#9AA3B2" stroke-width="3" stroke-dasharray="8 6"/></g>`).join('')+tag(560,470,420,['Rituximab: off-label, forme refractare','Obinutuzumab: aprobat FDA –','nefrită (2025), LES (dec. 2026)'],C.ink,{s:20,d:.3}),
+c:'Rituximab se folosește off-label în formele refractare (nefrită, citopenii, neurolupus). Obinutuzumab este aprobat în SUA pentru nefrita lupică (2025) și pentru LES moderat-sever (decembrie 2026).'},
+{g:P(plasma(1230,330,1.6))+yfly(1230,330,1350,260,C.ic,6,70,.3,14)+tag(1060,470,380,['Plasmocitul cu viață lungă','este CD20-negativ → rămâne','și produce anticorpi'],C.pl,{s:20,d:.4}),
+c:'Plasmocitele cu viață lungă nu au CD20 și supraviețuiesc tratamentului; autoanticorpii deja formați persistă luni. Pentru ele – ciclofosfamida, iar în studiu – terapiile anti-CD19 (celule CAR-T).'}]);
+
+/* 13 Interferon */
+const ifBg=`<rect x="0" y="250" width="1600" height="40" fill="#E8E2EE" stroke="${C.pdc}" stroke-width="2"/>`+T(80,240,'membrana celulei',{s:18,c:C.pdc,a:'start'})+nuc(500,470,620,190)+T(1040,510,'nucleu',{s:22,w:700,c:C.mut});
+add('Ținta: interferonul de tip I','Pe axul interferonului avem acum patru puncte de atac: producția (HCQ, anti-BDCA2), receptorul (anifrolumab) și semnalizarea intracelulară (inhibitorii TYK2/JAK).',ifBg,
+[{g:burst(800,60,800,150,C.ifn,8,90,0,9)+`<g class="fade"><rect x="760" y="180" width="30" height="120" rx="8" fill="${C.ifn}" opacity=".85"/><rect x="810" y="180" width="30" height="120" rx="8" fill="#E087A9"/></g>`+T(950,200,'IFNAR1 / IFNAR2',{s:20,w:700,c:C.ifn,a:'start'}),
+c:'Interferonul de tip I (IFN-α, IFN-β) se leagă de receptorul IFNAR, format din subunitățile 1 și 2.'},
+{g:box2(720,300,90,44,C.il17,'TYK2',{s:18,w:700,c:C.il17})+box2(815,300,80,44,C.il17,'JAK1',{s:18,w:700,c:C.il17})+ar(805,348,805,395,C.il17,{d:.2})+box2(740,398,130,44,'#04256A','STAT1/2',{s:18,w:700,c:'#04256A',d:.3})+ar(805,446,805,565,'#04256A',{d:.4})+P(Array.from({length:6},(_,i)=>`<rect x="${600+i*70}" y="580" width="50" height="20" fill="${C.ifn}" opacity=".7"/>`).join(''),.6)+T(810,640,'„semnătura interferonică” – gene induse de IFN',{s:20,w:700,c:C.ifn}),
+c:'Receptorul activează kinazele TYK2 și JAK1 → STAT1/2 → în nucleu pornesc sute de gene induse de interferon („semnătura interferonică”, prezentă la majoritatea pacienților).'},
+{g:P(yab(740,130,-30,26,'#04256A',7)+yab(860,130,30,26,'#04256A',7))+no(800,215,46)+tag(950,60,500,['Anifrolumab: anti-IFNAR1 → blochează','semnalul tuturor IFN de tip I · 300 mg i.v./4 săpt.'],'#04256A',{s:19,d:.3}),
+c:'Anifrolumab blochează subunitatea 1 a receptorului: niciun interferon de tip I nu mai transmite semnalul. 300 mg i.v. la 4 săptămâni, în LES moderat-sever fără nefrită severă activă; risc de herpes zoster.'},
+{g:no(767,322,30)+tag(1000,300,480,['Inhibitori TYK2 (deucravacitinib):','blochează semnalul în interior – fază 3'],C.il17,{s:19,d:.2})+tag(60,60,560,['Mai sus de receptor: HCQ și anti-BDCA2','(litifilimab) scad producția de IFN în pDC'],C.hcq,{s:19,d:.4}),
+c:'Sub receptor, inhibitorii TYK2 (deucravacitinib) blochează semnalizarea – în studii de fază 3. Mai sus, HCQ și anticorpii anti-BDCA2 (litifilimab) scad producția de interferon în pDC.'}]);
+
+/* 14 Algoritm */
+const colX=[260,800,1340],colC=['#3D8B5A','#D9731A','#B03A2E'];
+add('Algoritmul EULAR 2023','Triajul se face după severitate și organ. HCQ stă la baza tuturor coloanelor; biologicele se adaugă, nu înlocuiesc.','',
+[{g:[0,1,2].map(i=>P(`<rect x="${colX[i]-240}" y="40" width="480" height="60" rx="6" fill="${colC[i]}"/>`+T(colX[i],80,['Ușoară','Moderată','Severă'][i],{s:28,w:700,c:'#fff'}),i*.1)).join('')+T(800,140,'piele, articulații, seroase → → → rinichi, SNC, cord, citopenii severe',{s:20,c:C.mut}),c:'Trei trepte de severitate: ușoară, moderată, severă (cu risc pentru organ sau viață).'},
+{g:[['HCQ ± GCS per os','în doză mică, scădere rapidă'],['HCQ + GCS + MTX, AZA,','MMF sau belimumab'],['HCQ + puls GCS +','MMF sau CYC']].map((l,i)=>box2(colX[i]-240,170,480,110,colC[i],l,{s:22,d:i*.15})).join('')+T(60,230,'I',{s:28,w:700,c:C.mut,a:'start'}),
+c:'Prima linie: ușoară – HCQ ± GCS în doză mică; moderată – HCQ + GCS + un imunosupresor (MTX, AZA, MMF) sau belimumab; severă – HCQ + puls-terapie + MMF sau CYC.'},
+{g:[['MTX, AZA, MMF','sau belimumab'],['anifrolumab;','inhibitori de calcineurină'],['rituximab; belimumab,','anifrolumab']].map((l,i)=>box2(colX[i]-240,310,480,110,colC[i],l,{s:22,d:i*.15,f:'#FAFAFA'})).join('')+T(60,370,'II',{s:28,w:700,c:C.mut,a:'start'}),
+c:'A doua linie, dacă ținta nu e atinsă în 3–6 luni: ușoară – MTX, AZA, MMF sau belimumab; moderată – anifrolumab sau ICN; severă – rituximab, belimumab, anifrolumab.'},
+{g:box2(20,460,1560,70,'#04256A',['Pentru toți: HCQ, fotoprotecție, vaccinare, controlul TA și lipidelor, aspirină în SAFL'],{s:22,w:700,c:'#04256A',d:0})+box2(20,560,1560,100,C.t,['Ținta: remisiune (SLEDAI-2K clinic = 0, fără GCS)','sau activitate joasă (SLEDAI ≤ 4, prednisolon ≤ 7,5 mg/zi)'],{s:22,d:.2}),
+c:'Pentru toți: HCQ, fotoprotecție, vaccinare, controlul TA și lipidelor, aspirină în SAFL. Ținta: remisiune sau activitate joasă a bolii (LLDAS).'}]);
+
+/* 15 Nefrita */
+add('Nefrita lupică (clasele III, IV ± V)','La nefrită ținta e proteinuria: −25 % la 3 luni, −50 % la 6 luni, sub 0,5–0,7 g/zi la 12–24 de luni.','',
+[{g:P(kidney(180,300,1.6))+T(180,470,['Nefroprotecție la toți:','HCQ · IECA/BRA · iSGLT2'],{s:20,b1:1,c:'#9E4A3E'}),
+c:'Nefroprotecția la toți pacienții: HCQ, IECA sau BRA (antiproteinurice) și iSGLT2 (inhibitorii cotransportorului sodiu-glucoză 2) când scade rata filtrării glomerulare.'},
+{g:[['MMF','MMF sau AZA'],['CYC în doze mici (Euro-Lupus)','MMF sau AZA'],['MMF sau CYC + belimumab','+ belimumab'],['MMF + ICN (voclosporină)','aceeași combinație'],['MMF + obinutuzumab','conform schemei']].map(([a,b],i)=>box2(420,60+i*105,470,80,'#04256A',a,{s:21,d:i*.15})+ar(895,100+i*105,975,100+i*105,C.mut,{d:i*.15+.1})+box2(980,60+i*105,330,80,C.t,b,{s:21,d:i*.15+.1})).join('')+T(655,40,'Inducție',{s:22,w:700,c:'#04256A'})+T(1145,40,'Întreținere',{s:22,w:700,c:C.t}),
+c:'Inducția: MMF, CYC în doze mici, oricare + belimumab, MMF + inhibitor de calcineurină (voclosporină), MMF + obinutuzumab. Întreținerea: MMF sau AZA, păstrând biologicul dacă a fost adăugat.'},
+{g:`<line class="fade" x1="1370" y1="80" x2="1370" y2="600" stroke="${C.ink}" stroke-width="3"/>`+[['3 luni','↓ ≥ 25 %'],['6 luni','↓ ≥ 50 %'],['12–24 luni','< 0,5–0,7 g/zi']].map(([a,b],i)=>`<circle class="pop" cx="1370" cy="${140+i*200}" r="14" fill="${C.ocl}" style="animation-delay:${i*.2}s"/>`+T(1395,135+i*200,[a,b],{s:20,a:'start',b1:1})).join(''),
+c:'Țintele proteinuriei: scădere ≥ 25 % la 3 luni, ≥ 50 % (sub 3 g/zi) la 6 luni, sub 0,5–0,7 g/zi la 12–24 de luni, cu rata filtrării stabilă.'}]);
+
+/* 16 Capcane si sarcina */
+add('Capcane și sarcina','Două erori frecvente: a da anti-TNF ca în artrita reumatoidă și a opri HCQ în sarcină. Ambele cresc riscul de puseu.','',
+[{g:box2(60,60,620,90,'#B03A2E',['Anti-TNF (infliximab, adalimumab, etanercept)'],{s:22,w:700,c:'#B03A2E'})+no(370,250,70)+tag(60,350,620,['Induc anti-ADNdc și lupus medicamentos –','nu se folosesc în LES'],'#B03A2E',{s:21,d:.3}),
+c:'Anti-TNF – eficienți în artrita reumatoidă – induc anticorpi anti-ADNdc și pot declanșa lupusul medicamentos; nu se folosesc în LES.'},
+{g:tag(60,480,620,['Clorochina → înlocuită de HCQ (mai puțin toxică)','Biologicele se adaugă la HCQ, nu o înlocuiesc'],C.ink,{s:20}),
+c:'Clorochina a fost înlocuită de hidroxiclorochină. Biologicele se adaugă la tratamentul standard, nu îl înlocuiesc.'},
+{g:P(person(820,300,'#D0587E',1.4,1))+box2(950,60,600,250,C.t,['Permise:','HCQ (nu se oprește!)','prednisolon · azatioprină','tacrolimus · ciclosporină','aspirină ± HBPM în SAFL'],{s:22,b1:1,d:.2}),
+c:'În sarcină sunt permise: HCQ (nu se oprește), prednisolon, azatioprină, tacrolimus, ciclosporină; aspirină în doză mică ± HBPM (heparină cu masă moleculară mică) în SAFL.'},
+{g:box2(950,340,600,250,'#B03A2E',['Interzise (oprite înainte):','metotrexat – 1–3 luni','micofenolat – 6 săptămâni','ciclofosfamidă · warfarină · IECA'],{s:22,b1:1}),
+c:'Interzise: metotrexat (oprit cu 1–3 luni înainte), micofenolat (cu 6 săptămâni înainte), ciclofosfamidă, warfarină (se trece la HBPM), IECA și BRA.'}]);
+
+/* 17 Rezumat */
+add('Rezumat: medicamentul după verigă','Recapitulez: fiecare verigă a cercului vicios are medicamentul ei; HCQ acționează pe mai multe verigi și este singurul recomandat tuturor pacienților.','',
+CV.map(([x,y],i)=>({g:P(cvI[i])+T(x,y+(i===0?95:90),cvL[i][0],{s:20,c:C.mut})+cvA(i)+P(`<rect x="${HT[i][0]-190}" y="${HT[i][1]-26}" width="380" height="50" rx="25" fill="#fff" stroke="${HT[i][3]}" stroke-width="4"/>`+T(HT[i][0],HT[i][1]+8,HT[i][2],{s:22,w:700,c:HT[i][3]}),.4),
+c:`${cvL[i][0]} → ${HT[i][2]}.`})).concat([{g:P(`<circle cx="800" cy="340" r="95" fill="#FBE3CF" stroke="${C.hcq}" stroke-width="5"/>`)+T(800,330,'HCQ',{s:40,w:700,c:C.hcq})+T(800,370,'la toți',{s:22,c:C.hcq}),c:'În centru: hidroxiclorochina – la toți pacienții, fără contraindicații.'}]));
+
+/* 18 Întrebări */
+const QZ=[['Prin ce mecanism hidroxiclorochina scade','producția de interferon alfa?'],
+['Care este doza maximă de HCQ și cum','se face screeningul retinei?'],
+['Ce verigă blochează belimumab','și ce verigă blochează anifrolumab?'],
+['De ce autoanticorpii persistă','după tratamentul cu rituximab?'],
+['De ce inhibitorii TNF nu se folosesc în LES?']];
+const QA=['HCQ crește pH-ul endozomal și se leagă de acizii nucleici, blocând activarea TLR7 și TLR9 în celulele dendritice plasmocitoide; inhibă și calea cGAS-STING.',
+'≤ 5 mg/kg/zi din greutatea reală; examen inițial în primul an, apoi anual după 5 ani (mai devreme la risc): OCT, perimetrie 10-2, autofluorescență.',
+'Belimumab – BAFF (BLyS), factorul de supraviețuire al limfocitului B; anifrolumab – receptorul interferonului de tip I (IFNAR1).',
+'Plasmocitele cu viață lungă nu exprimă CD20 și nu sunt distruse.',
+'Induc anticorpi anti-ADNdc și pot declanșa lupusul medicamentos.'];
+add('Întrebări de verificare','Răspunsuri: '+QA.map((a,k)=>`${k+1}) ${a}`).join(' '),'',
+QZ.map((l,k)=>{const y=40+k*130;return {g:P(`<rect x="60" y="${y}" width="1480" height="112" rx="4" fill="#FFFFFF" stroke="#D3D9E2" stroke-width="1.5"/><rect x="60" y="${y}" width="112" height="112" rx="4" fill="#04256A"/>`+T(116,y+74,String(k+1),{s:52,w:700,c:'#fff'})+T(210,y+48,l,{s:34,a:'start',w:500}),0,'fade'),
+c:`Întrebarea ${k+1}: ${l.join(' ')}`}}));
+
+/* ---------- explicații detaliate (scenă → pas) ---------- */
+const EX=[
+/* 0 Titlu */
+[`LES (lupusul eritematos sistemic) este o boală autoimună în care organismul produce anticorpi împotriva propriului nucleu celular (ADN, ARN, nucleozomi).
+Tratamentul modern nu mai este „imunosupresie în general”, ci alegerea medicamentului după veriga patogeniei care domină la pacientul dat.
+De aceea prezentarea urmează lanțul: celula moartă → celula dendritică și interferonul → limfocitele T și B → plasmocitul și autoanticorpii → organul lezat.
+Hidroxiclorochina (Plaquenil) lovește mai multe verigi deodată și se recomandă tuturor pacienților fără contraindicații.`],
+/* 1 Cercul vicios */
+[`Apoptoza este moartea „programată”, liniștită a celulei. În mod normal, macrofagele înghit rapid celula apoptotică, iar conținutul nuclear nu ajunge la sistemul imun.
+În LES apoptoza este crescută (ultravioletele, infecțiile virale), iar curățarea (clearance-ul) este deficitară – de exemplu prin deficit de complement C1q, care marchează celulele moarte pentru macrofage.`,
+`Resturile nucleare rămase în țesut și în sânge – ADN, ARN, nucleozomi, proteinele Sm și Ro – devin autoantigene.
+Ele nu sunt „străine”, dar apar în cantitate mare, în locul greșit și împreună cu semnale de pericol, așa că sistemul imun începe să le trateze ca pe un virus.`,
+`Celulele dendritice plasmocitoide (pDC) sunt specializate în apărarea antivirală. În endozomii lor au receptorii TLR7 (recunoaște ARN) și TLR9 (recunoaște ADN).
+Când acizii nucleici proprii ajung în endozom (mai ales legați de autoanticorpi), pDC îi confundă cu un virus și produc cantități uriașe de interferon alfa.`,
+`Interferonul alfa maturează celulele dendritice, care prezintă mai bine autoantigenele limfocitelor T.
+Limfocitele T ajutătoare (foliculare) dau limfocitelor B semnalul CD40L și citokine (IL-21); limfocitele B se înmulțesc, își schimbă clasa de anticorpi și devin plasmocite.
+Factorul BAFF menține în viață limfocitele B autoreactive.`,
+`Plasmocitele produc autoanticorpi: anti-ADNdc, anti-Sm, anti-Ro și alții. Aceștia formează complexe imune cu antigenele nucleare.
+Complexele se depun în glomeruli, piele, seroase, vase; activează complementul (de aici C3 și C4 scăzute) și atrag neutrofile – apare leziunea.
+Celulele distruse eliberează noi autoantigene, iar cercul se închide.`],
+/* 2 Harta tintelor */
+[`Razele UV (mai ales UVB) induc apoptoza keratinocitelor din piele și expun antigene Ro pe suprafața lor.
+Fotoprotecția (cremă cu factor de protecție ≥ 50, haine, evitarea expunerii la amiază) previne nu doar erupțiile, ci și puseele sistemice declanșate de soare. Este singura „terapie” care acționează chiar la începutul cercului.`,
+`HCQ se acumulează în endozomi, crește pH-ul și se leagă de acizii nucleici. Astfel ADN-ul și ARN-ul propriu nu mai pot activa TLR7 și TLR9.
+Detaliile mecanismului sunt în scenele 6–8.`,
+`Pe interferon se acționează în două moduri: HCQ scade producția lui în pDC, iar anifrolumab blochează receptorul IFNAR1, deci interferonul existent nu mai transmite semnalul.
+Cele două se pot combina: anifrolumab se adaugă la HCQ, nu o înlocuiește.`,
+`Glucocorticoizii (GCS) opresc transcripția citokinelor în toate celulele imune.
+MMF și AZA împiedică limfocitul activat să-și dubleze ADN-ul, deci să se înmulțească.
+Inhibitorii de calcineurină (ICN) blochează producția de IL-2, semnalul de activare al limfocitului T.`,
+`Belimumab „înfometează” limfocitul B prin captarea BAFF; rituximab și obinutuzumab distrug limfocitele B care au CD20.
+Ciclofosfamida omoară toate limfocitele care se divid, inclusiv plasmablastele. Plasmocitele cu viață lungă rămân însă cea mai rezistentă verigă.`],
+/* 3 Plaquenil farmacologia */
+[`Hidroxiclorochina diferă de clorochină printr-o grupare hidroxil (–OH) pe lanțul lateral. Această mică diferență o face mai puțin toxică pentru retină, de aceea clorochina nu se mai folosește în LES.
+Ambele sunt antimalarice de sinteză (4-aminochinoline). În reumatologie se numesc DMARD convenționale (medicamente antireumatice modificatoare ale bolii).`,
+`Efectul este lent pentru că medicamentul trebuie să se acumuleze în țesuturi. Concentrația de echilibru se atinge după 3–6 luni.
+Consecința practică: nu declarăm HCQ ineficientă după câteva săptămâni, iar la debut, pentru un control rapid, asociem temporar glucocorticoizi.`,
+`Timpul de înjumătățire foarte lung (~40–50 de zile) înseamnă că, după oprire, medicamentul rămâne în organism săptămâni întregi – iar puseul poate apărea tardiv.
+Se elimină pe cale renală, deci în boala cronică de rinichi concentrația crește; doza se scade, iar riscul retinian este mai mare.`,
+`Volumul de distribuție este enorm: concentrația în țesuturi este de sute de ori mai mare decât în sânge.
+HCQ are afinitate pentru melanină (de aici depozitarea în retină și piele) și pentru compartimentele acide (lizozomi, endozomi) – exact acolo unde se produc efectele imunologice.
+Același tropism explică atât efectul pe leziunile cutanate, cât și toxicitatea retiniană.`],
+/* 4 lizozomul */
+[`Lizozomii și endozomii au interior acid (pH ~4,5–5), menținut de pompe de protoni. Enzimele lor (catepsinele) funcționează doar în acest mediu.
+În celulele prezentatoare de antigen, aceste enzime taie proteinele (inclusiv autoantigenele) în peptide mici, care se încarcă pe moleculele MHC de clasa II.`,
+`HCQ este o bază slabă, liposolubilă: traversează ușor membranele. În mediul acid primește un proton, devine încărcată electric și nu mai poate ieși – rămâne „prinsă” în lizozom.
+Pe măsură ce se acumulează, consumă protonii și pH-ul crește spre 6. Enzimele dependente de acid își pierd activitatea.`,
+`Fără clivaj enzimatic nu apar peptidele potrivite, iar moleculele MHC II ajung la suprafață goale sau cu puține autopeptide.
+Prezentarea autoantigenelor scade.`,
+`Limfocitul T CD4+ are nevoie de complexul MHC II + peptid pentru a se activa. Fără el, limfocitul nu proliferează și nu dă „ajutor” limfocitului B.
+Rezultatul final: scade producția de autoanticorpi. Este un efect imunomodulator, nu imunosupresor – HCQ nu crește riscul de infecții.`],
+/* 5 TLR */
+[`Autoanticorpii (de exemplu anti-ADNdc) leagă ADN-ul sau ARN-ul eliberat din celulele moarte și formează complexe imune.
+Partea Fc a anticorpului se leagă de receptorul FcγRIIa al celulei dendritice plasmocitoide, iar complexul este înghițit în endozom. Așa ajung acizii nucleici proprii exact acolo unde stau senzorii antivirali.`,
+`TLR9 recunoaște ADN-ul, iar TLR7 – ARN-ul (de exemplu ARN-ul din particulele Sm/RNP). Ambii funcționează doar în mediul acid al endozomului.
+Activarea lor pornește, prin proteina MyD88 și factorul IRF7, genele interferonului. O singură pDC poate produce de până la 1000 de ori mai mult interferon decât alte celule.
+Așa apare „semnătura interferonică” din sângele bolnavilor de LES.`,
+`HCQ acționează pe două căi:
+1) ridică pH-ul endozomului, iar TLR7 și TLR9 nu mai pot fi activați (au nevoie de clivaj enzimatic în mediu acid);
+2) se intercalează între bazele acizilor nucleici, mascând motivele recunoscute de receptori.
+ADN-ul și ARN-ul propriu sunt prezente, dar „invizibile” pentru senzori.`,
+`Scade producția de interferon alfa, cel mai important amplificator al lupusului: mai puține celule dendritice mature, mai puțină activare a limfocitelor T și B.
+În plus, HCQ inhibă calea cGAS–STING: cGAS este un senzor care detectează ADN-ul ajuns în citoplasmă și, prin STING, pornește tot producția de interferon.`],
+/* 6 citokine vase */
+[`Scăderea semnalului TLR și a interferonului reduce și sinteza altor citokine: IL-1, IL-6, TNF-α (factorul de necroză tumorală), IFN-γ.
+Clinic, acest efect se vede mai ales pe artrită, febră și astenie.`,
+`HCQ scade agregarea trombocitelor și vâscozitatea sângelui, iar trombii formați sunt mai mici.
+De aceea pacienții tratați au mai puține tromboze venoase și arteriale – un beneficiu important, mai ales la cei cu anticorpi antifosfolipidici.`,
+`Anexina A5 formează pe suprafața endoteliului și a trofoblastului un „scut” care acoperă fosfolipidele și împiedică coagularea.
+Anticorpii antifosfolipidici (aPL) desfac acest scut, iar suprafața devine protrombotică. HCQ împiedică legarea complexelor aPL și reface stratul de anexină A5.`,
+`HCQ scade colesterolul total și LDL și îmbunătățește controlul glicemiei, încetinind degradarea insulinei. La pacienții cu LES – care au ateroscleroză accelerată – aceste efecte reduc riscul cardiovascular.
+Atenție la diabeticii tratați cu insulină sau sulfoniluree: risc de hipoglicemie.`],
+/* 7 dovezi */
+[`Studiul Canadian (1991) a fost randomizat: pacienții stabili sub HCQ au continuat medicamentul sau au primit placebo. În grupul placebo, riscul de puseu a fost de 2,5 ori mai mare, iar puseele au fost și mai severe.
+De aici regula: HCQ nu se oprește în remisiune.`,
+`Anticorpii materni anti-Ro trec placenta și pot afecta nodul atrioventricular al fătului (blocul AV congenital, ireversibil).
+Studiul PATCH a inclus mame care avuseseră deja un copil afectat: cu HCQ (400 mg/zi din săptămâna 10), recurența a scăzut la ~7 %, față de ~18 % în datele istorice.`,
+`Studiile observaționale arată constant că HCQ:
+– scade acumularea leziunilor ireversibile (indicele SLICC/ACR – SDI);
+– întârzie apariția nefritei și crește răspunsul la micofenolat;
+– scade trombozele;
+– crește supraviețuirea.
+Este medicamentul cu cel mai bun raport beneficiu/risc în LES.`],
+/* 8 doza retina */
+[`Recomandarea actuală (EULAR 2023, Academia Americană de Oftalmologie) este de maximum 5 mg/kg/zi din greutatea reală.
+Doza se adaptează și se poate scădea în remisiune, dar nu sub nivelul care previne puseele. La boala cronică de rinichi doza se reduce.
+Nivelul sanguin al HCQ poate verifica aderența: un nivel foarte scăzut indică frecvent că pacientul nu ia medicamentul.`,
+`Retina normală: papila nervului optic, vasele și macula, cu foveea în centru. Toxicitatea afectează mai întâi fotoreceptorii din jurul foveei (parafoveal); la pacienții asiatici – mai periferic (pericentral).`,
+`HCQ se leagă de melanina epiteliului pigmentar retinian și lezează treptat fotoreceptorii. Stadiul tardiv este maculopatia „în ochi de bou”: un inel depigmentat în jurul foveei, cu scăderea vederii.
+Leziunea este ireversibilă și poate progresa și după oprirea medicamentului. Riscul este sub 2 % în primii 10 ani la doza corectă și crește mult după 20 de ani.`,
+`Scopul screeningului este depistarea înainte de simptome, când oprirea medicamentului salvează vederea.
+Examenul inițial (în primul an) exclude o boală maculară preexistentă. Apoi controlul anual începe după 5 ani – sau imediat, dacă există factori de risc: doză > 5 mg/kg, boală renală, tamoxifen, boală maculară.
+Metodele: OCT (tomografia în coerență optică), perimetria automată 10-2, autofluorescența fundului de ochi.`],
+/* 9 GCS */
+[`Glucocorticoizii sunt liposolubili și traversează membrana celulară. În citoplasmă se leagă de receptorul glucocorticoid (GR), care se eliberează de proteinele de șoc termic și devine activ.`,
+`Complexul GC–GR intră în nucleu. Mecanismul principal este transrepresia: complexul se leagă de factorii NF-κB și AP-1 și îi împiedică să pornească genele inflamatoare.
+Scad IL-1, IL-2, IL-6, TNF-α, moleculele de adeziune; limfocitele, monocitele și eozinofilele circulante scad (redistribuție și apoptoză).`,
+`La doze foarte mari (puls-terapie), glucocorticoizii acționează și negenomic: prin membrane și receptori membranari, în câteva minute, fără sinteză de proteine noi.
+De aceea puls-terapia controlează rapid un puseu sever și permite apoi doze orale mai mici.`,
+`Puls-terapia (metilprednisolon 125–1000 mg/zi, 1–3 zile) se folosește în nefrită, neurolupus, vasculită, citopenii severe.
+Doza orală inițială se alege după severitate (clasic până la 1 mg/kg/zi), apoi se scade progresiv. EULAR 2023: întreținere ≤ 5 mg/zi prednisolon și, dacă se poate, oprire completă.`,
+`Toxicitatea depinde de doza cumulativă: peste 7,5 mg/zi pe termen lung crește clar acumularea leziunilor.
+Efecte: HTA, hiperglicemie, hipopotasemie, osteoporoză, necroză aseptică a capului femural, cataractă, glaucom, ateroscleroză, infecții. Prevenție: calciu, vitamina D, bifosfonați la risc, cea mai mică doză cât mai scurt timp.`],
+/* 10 imunosupresoare */
+[`Limfocitele activate au nevoie de multe nucleotide pentru a-și dubla ADN-ul. Spre deosebire de alte celule, ele depind aproape exclusiv de sinteza „de novo” a guanozinei, prin enzima IMPDH.
+MMF (micofenolat mofetil) se transformă în acid micofenolic, care inhibă IMPDH: limfocitele rămân fără guanozină și nu se mai divid, iar celelalte celule sunt puțin afectate.
+Doze: 2–3 g/zi în inducția nefritei, 1–2 g/zi în întreținere. Teratogen.`,
+`Azatioprina se transformă în 6-mercaptopurină, un analog purinic: se încorporează greșit și oprește sinteza ADN. Enzima TPMT o inactivează – la deficitul TPMT apare mielosupresie severă, de aceea se testează. Permisă în sarcină; folosită în întreținere.
+Metotrexatul inhibă enzimele dependente de folat și crește eliberarea de adenozină, care are efect antiinflamator. Util pentru artrită și leziuni cutanate; se dă o dată pe săptămână, cu acid folic. Teratogen.`,
+`Ciclofosfamida este un agent alchilant: formează punți între catenele ADN-ului, iar celula care încearcă să se dividă moare. Lovește puternic limfocitele B și T.
+Scheme: Euro-Lupus – 500 mg i.v. la 2 săptămâni, de 6 ori; NIH – 0,5–1 g/m² lunar, de 6 ori.
+Riscuri: insuficiență ovariană, cistită hemoragică (prevenită cu mesna și hidratare), infecții, neoplazii. De aceea este rezervată formelor severe.`,
+`Calcineurina este o fosfatază activată de calciu după stimularea receptorului limfocitului T. Ea defosforilează factorul NFAT, care intră în nucleu și pornește gena IL-2.
+Ciclosporina, tacrolimusul și voclosporina blochează calcineurina: fără IL-2, limfocitul T nu proliferează.
+În rinichi, ICN stabilizează citoscheletul podocitului (proteina sinaptopodină), de aceea proteinuria scade rapid. Voclosporina (23,7 mg de 2 ori pe zi) se asociază cu MMF în nefrită. Efecte adverse: nefrotoxicitate, HTA.`],
+/* 11 BAFF */
+[`BAFF (factorul de activare a limfocitelor B), numit și BLyS (stimulatorul limfocitelor B), este o citokină din familia TNF, produsă de monocite, macrofage, celule dendritice și neutrofile. Interferonul îi crește producția.
+La pacienții cu LES, nivelul BAFF este crescut și corelează cu activitatea bolii.`,
+`În mod normal, limfocitele B autoreactive sunt eliminate la „punctele de control”, pentru că primesc prea puțin BAFF.
+Când BAFF este în exces, aceste limfocite primesc semnalul de supraviețuire și scapă de eliminare – crește rezerva de limfocite B care pot deveni plasmocite producătoare de autoanticorpi.`,
+`Belimumab este un anticorp monoclonal uman care se leagă de BAFF solubil și îl împiedică să se fixeze pe receptori.
+Este primul medicament biologic aprobat special pentru LES (2011) și singurul cu studii dedicate și pentru nefrita lupică (BLISS-LN).`,
+`Efectul este gradual: scad limfocitele B naive și tranziționale, apoi plasmablastele; scad anti-ADNdc, cresc C3 și C4; scad puseele și doza de glucocorticoizi.
+Doza: 10 mg/kg i.v. în zilele 0, 14, 28, apoi la 4 săptămâni, sau 200 mg s.c. săptămânal. Indicații: LES activ, seropozitiv, sub tratament standard; nefrita lupică.
+Efecte adverse: infecții, reacții la perfuzie, depresie – se urmărește starea psihică.`],
+/* 12 anti-CD20 */
+[`CD20 este o proteină de membrană prezentă pe limfocitele B de la stadiul pre-B până la limfocitul de memorie. Lipsește pe celulele stem și pe majoritatea plasmocitelor.
+De aceea anti-CD20 elimină limfocitele B, dar măduva le poate reface ulterior.`,
+`Rituximab este un anticorp chimeric de tip I: distruge limfocitele B mai ales prin activarea complementului.
+Obinutuzumab este un anticorp umanizat de tip II, glicoinginerit: se leagă mai puternic de celulele NK și macrofage (citotoxicitate și fagocitoză dependente de anticorpi) și produce o depleție mai profundă, inclusiv în ganglioni și în rinichi.`,
+`Rituximab nu a atins obiectivele în studiile mari (EXPLORER, LUNAR), dar este folosit în practică, off-label, în formele refractare: nefrită, citopenii autoimune, neurolupus.
+Obinutuzumab a fost aprobat în SUA pentru nefrita lupică (2025), iar în decembrie 2026 și pentru LES moderat-sever, pe baza studiului ALLEGORY. Schema: 1000 mg în ziua 1 și în săptămânile 2, 24 și 26, apoi de două ori pe an.
+Riscuri: reacții la perfuzie, hipogamaglobulinemie, infecții, foarte rar leucoencefalopatie multifocală progresivă.`,
+`Plasmocitele cu viață lungă trăiesc în măduvă luni sau ani și nu au CD20. Ele continuă să producă autoanticorpi după depleția limfocitelor B.
+De aceea titrul anti-ADNdc scade lent după rituximab. Pentru această verigă se studiază terapiile anti-CD19 (celule CAR-T) și inhibitorii de proteazom.`],
+/* 13 interferon */
+[`Interferonii de tip I (IFN-α, IFN-β și alții) folosesc toți același receptor, IFNAR, format din subunitățile IFNAR1 și IFNAR2.
+De aceea blocarea receptorului oprește efectul tuturor interferonilor de tip I deodată – mai eficient decât blocarea unui singur interferon.`,
+`De receptor sunt atașate kinazele TYK2 (pe IFNAR1) și JAK1 (pe IFNAR2). Ele fosforilează factorii STAT1 și STAT2, care intră în nucleu și pornesc sute de gene induse de interferon.
+Expresia crescută a acestor gene în sânge se numește „semnătura interferonică”; o au 60–80 % din pacienții cu LES.`,
+`Anifrolumab este un anticorp monoclonal uman care se leagă de IFNAR1 și blochează semnalul tuturor interferonilor de tip I.
+Studiul TULIP-2 a arătat un răspuns mai bun la tratament, scăderea dozei de glucocorticoizi și un efect bun pe leziunile cutanate.
+Doza: 300 mg i.v. la 4 săptămâni. Indicație: LES moderat-sever, fără nefrită severă activă, în plus la tratamentul standard. Efect advers specific: herpes zoster (interferonul apără împotriva virusurilor).`,
+`Deucravacitinib inhibă TYK2 și oprește semnalul interferonic în interiorul celulei; este în studii de fază 3 în LES.
+Anticorpii anti-BDCA2 (litifilimab) inactivează celulele dendritice plasmocitoide și scad producția de interferon; au fost eficienți în lupusul cutanat.
+HCQ rămâne baza: lucrează chiar la sursa interferonului.`],
+/* 14 algoritm */
+[`Severitatea se apreciază după organul afectat și activitate (scorul SLEDAI-2K).
+Ușoară: piele, articulații, seroase fără risc. Moderată: artrită sau leziuni cutanate extinse, serozite importante, citopenii moderate. Severă: rinichi, sistem nervos central, cord, plămâni, citopenii severe, vasculită.`,
+`Ușoară: HCQ, eventual glucocorticoizi în doză mică, scăzuți rapid.
+Moderată: HCQ + glucocorticoizi + un medicament care permite economisirea lor (MTX, AZA, MMF) sau belimumab.
+Severă: HCQ + puls-terapie cu metilprednisolon + MMF sau ciclofosfamidă.`,
+`Dacă ținta nu este atinsă în 3–6 luni sau glucocorticoizii nu pot fi scăzuți, se trece la a doua linie:
+ușoară – MTX, AZA, MMF sau belimumab; moderată – anifrolumab sau inhibitori de calcineurină; severă – rituximab, belimumab, anifrolumab.`,
+`Ținta tratamentului:
+– remisiune: SLEDAI-2K clinic 0, fără glucocorticoizi (HCQ permisă);
+– sau activitate joasă (LLDAS): SLEDAI-2K ≤ 4, aprecierea globală a medicului ≤ 1, prednisolon ≤ 7,5 mg/zi.
+Pentru toți: HCQ, fotoprotecție, vaccinare, controlul tensiunii și lipidelor, aspirină în doză mică la profil antifosfolipidic de risc.`],
+/* 15 nefrita */
+[`Nefroprotecția nu depinde de clasa nefritei: HCQ (scade puseele renale), IECA sau BRA (scad presiunea în glomerul și proteinuria), controlul tensiunii sub 130/80 mmHg.
+Inhibitorii SGLT2 (gliflozinele) se adaugă când scade rata filtrării glomerulare, ca în alte boli renale cronice.`,
+`Inducția (3–6 luni) urmărește oprirea inflamației: MMF sau ciclofosfamidă în doză mică (Euro-Lupus), plus puls-terapie cu glucocorticoizi.
+Combinațiile noi cresc rata de răspuns complet: + belimumab, MMF + voclosporină, MMF + obinutuzumab.
+Întreținerea (cel puțin 3–5 ani): MMF sau AZA, cu păstrarea biologicului dacă a fost adăugat.`,
+`Ținta se urmărește prin proteinurie și creatinină:
+– la 3 luni: scădere ≥ 25 %;
+– la 6 luni: scădere ≥ 50 % și sub 3 g/zi;
+– la 12–24 de luni: sub 0,5–0,7 g/zi, cu rata filtrării stabilă (± 10 %).
+Dacă ținta nu se atinge: verificăm aderența, apoi schimbăm schema; ca terapie de salvare – ciclofosfamidă în doză mare sau rituximab.`],
+/* 16 capcane sarcina */
+[`Anti-TNF (infliximab, adalimumab, etanercept) sunt eficienți în artrita reumatoidă, dar TNF-α are în LES și un rol reglator: îi limitează producția de interferon.
+Blocat, crește interferonul, apar anticorpi anti-ADNdc, iar uneori un lupus medicamentos. De aceea nu se folosesc în LES (curs, slide-ul „Terapia biologică”, îi menționează – atenție la examen).`,
+`Clorochina are toxicitate retiniană mai mare și nu se mai recomandă.
+Biologicele (belimumab, anifrolumab, anti-CD20) au fost studiate ca adaos la tratamentul standard; HCQ se continuă și sub biologic.`,
+`Sarcina se planifică după cel puțin 6 luni de boală inactivă.
+HCQ nu se oprește: scade puseele, preeclampsia și riscul de lupus neonatal; este compatibilă și cu alăptarea.
+Prednisolonul este inactivat în mare parte de placentă. Azatioprina, tacrolimusul și ciclosporina sunt permise.
+La profil antifosfolipidic: aspirină în doză mică din săptămâna 12 ± heparină cu masă moleculară mică (HBPM).`,
+`Metotrexatul se oprește cu 1–3 luni înainte de concepție, micofenolatul cu 6 săptămâni înainte (ambele sunt teratogene).
+Ciclofosfamida este interzisă. Warfarina este teratogenă – se înlocuiește cu HBPM. IECA și BRA afectează rinichiul fetal – se opresc.
+Pentru belimumab, anifrolumab și rituximab datele sunt limitate; decizia se ia individual.`],
+/* 17 rezumat */
+[`Prima verigă – apoptoza crescută și curățarea deficitară. Intervenție: fotoprotecția, evitarea declanșatorilor (UV, unele medicamente, infecții).`,
+`Autoantigenele nucleare ajung în endozomi. Intervenție: hidroxiclorochina, care le face „invizibile” pentru TLR7 și TLR9.`,
+`Celula dendritică plasmocitoidă și interferonul. Intervenție: HCQ (scade producția) și anifrolumab (blochează receptorul).`,
+`Limfocitele T și B activate. Intervenție: glucocorticoizi, MMF, AZA, inhibitori de calcineurină.`,
+`Limfocitele B, plasmocitele și autoanticorpii. Intervenție: belimumab, anti-CD20 (rituximab, obinutuzumab), ciclofosfamida.`,
+`HCQ este singurul medicament recomandat tuturor pacienților: acționează pe mai multe verigi, scade trombozele și riscul cardiovascular, este sigur în sarcină și nu crește riscul de infecții. Condiția: doza ≤ 5 mg/kg/zi și screeningul retinei.`],
+/* 18 intrebari */
+[`Răspuns: HCQ crește pH-ul endozomului și se leagă de acizii nucleici; TLR7 și TLR9 nu mai sunt activați, iar pDC produc mai puțin interferon alfa. În plus, inhibă calea cGAS–STING.`,
+`Răspuns: maximum 5 mg/kg/zi din greutatea reală. Examen oftalmologic inițial în primul an, apoi anual după 5 ani (mai devreme la factori de risc): OCT, perimetrie automată 10-2, autofluorescență.`,
+`Răspuns: belimumab blochează BAFF (BLyS), factorul de supraviețuire al limfocitului B; anifrolumab blochează receptorul interferonului de tip I (IFNAR1).`,
+`Răspuns: plasmocitele cu viață lungă nu exprimă CD20, deci rituximab nu le distruge; ele continuă să producă autoanticorpi.`,
+`Răspuns: blocarea TNF-α crește producția de interferon și induce anticorpi anti-ADNdc; poate declanșa lupusul medicamentos.`]
+];
+
+/* ---------- motor ---------- */
+const sv=document.getElementById('sv'),cap=document.getElementById('cap'),ttl=document.getElementById('ttl'),eb=document.getElementById('eb'),ctr=document.getElementById('ctr'),pg=document.getElementById('pg'),notes=document.getElementById('notes'),toc=document.getElementById('toc');
+const total=S.reduce((a,s)=>a+s.steps.length,0);
+let si=0,k=0;
+const vis=i=>{if(i>k)return false;for(let j=i+1;j<=k;j++)if(S[si].steps[j].clear)return false;return true};
+const smil=g=>g.querySelectorAll('animateMotion,set').forEach(a=>{const d=+(a.dataset.d||0);setTimeout(()=>{try{a.beginElement()}catch(e){}},d)});
+const show=()=>{const gs=sv.querySelectorAll('g.st');gs.forEach((g,i)=>{const v=vis(i),was=g.dataset.on==='1';g.style.display=v?'':'none';g.dataset.on=v?'1':'0';if(v&&!was)smil(g)});
+ let last=-1;gs.forEach((g,i)=>{if(g.dataset.on==='1')last=i});gs.forEach((g,i)=>g.classList.toggle('old',g.dataset.on==='1'&&i<last));
+ const sc=S[si];cap.textContent=sc.steps[k].c;document.getElementById('bandN').textContent=`Scena ${si+1} / ${S.length}`;{const ex=document.getElementById('ex');if(ex){document.getElementById('exT').innerHTML='';document.getElementById('exT').append(`${si+1}. ${sc.t}`);const sp=document.createElement('span');sp.textContent=`pasul ${k+1} din ${sc.steps.length}`;document.getElementById('exT').append(sp);document.getElementById('exP').textContent=sc.steps[k].c;ex.classList.remove('fade');void ex.offsetWidth;ex.classList.add('fade')}}document.getElementById('ttl2').textContent=`${si+1}. ${sc.t}`;document.getElementById('ctr2').textContent=`pasul ${k+1} din ${sc.steps.length}`;ttl.textContent=sc.t;eb.textContent=`Scena ${si+1} din ${S.length}`;ctr.textContent=`pasul ${k+1} / ${sc.steps.length}`;notes.textContent=sc.n;
+ const done=S.slice(0,si).reduce((a,s)=>a+s.steps.length,0)+k+1;pg.style.width=(done/total*100)+'%';document.getElementById('pg2').style.width=pg.style.width;
+ toc.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===si))};
+const render=()=>{ov=false;sv.innerHTML=(S[si].bg||'')+S[si].steps.map((s,i)=>`<g class="st" data-on="0" style="display:none">${s.g}</g>`).join('');show();focus(true);try{location.hash='scena-'+(si+1)}catch(e){}};
+
+let ov=false,vb=[0,0,1600,700],raf=0;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const setVB=v=>{vb=v;sv.setAttribute('viewBox',v.map(n=>n.toFixed(1)).join(' '))};
+const curG=()=>{const gs=[...sv.querySelectorAll('g.st')];for(let i=gs.length-1;i>=0;i--)if(gs[i].dataset.on==='1')return gs[i];return null};
+const box=()=>{if(si===0)return {x:0,y:0,width:1600,height:700};const g=curG();try{const b=g&&g.getBBox();if(b&&b.width>0&&b.height>0)return b}catch(e){}return {x:0,y:0,width:1600,height:700}};
+const isFull=()=>{const b=box();return b.width>1250};
+const target=(whole)=>{const W=sv.clientWidth||1600,H=sv.clientHeight||700,asp=W/H;const b=whole?{x:0,y:0,width:1600,height:700}:box();
+ let w=Math.max(b.width*1.12+50,480),h=Math.max(b.height*1.12+50,480/asp);if(w/h<asp)w=h*asp;else h=w/asp;
+ const fw=Math.max(1600,700*asp);if(w>fw||whole){w=fw;h=fw/asp}
+ let x=b.x+b.width/2-w/2,y=b.y+b.height/2-h/2;
+ x=w<=1600?Math.min(Math.max(x,0),1600-w):800-w/2;y=h<=700?Math.min(Math.max(y,0),700-h):350-h/2;return [x,y,w,h]};
+const focus=(instant,whole)=>{const t=target(whole);cancelAnimationFrame(raf);if(instant||RM){setVB(t);return}const s0=vb.slice(),t0=performance.now(),D=1000;
+ const st=n=>{const p=Math.min(1,(n-t0)/D),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;setVB(s0.map((v,i)=>v+(t[i]-v)*e));if(p<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)};
+const tag2=()=>{document.getElementById('ctr2').textContent='imaginea de ansamblu';sv.querySelectorAll('g.st').forEach(g=>g.classList.remove('old'))};
+addEventListener('resize',()=>focus(true,ov));
+const next=()=>{if(ov){if(si<S.length-1){si++;k=0;render()}return}if(k<S[si].steps.length-1){k++;show();focus()}else if(!isFull()){ov=true;focus(false,true);tag2()}else if(si<S.length-1){si++;k=0;render()}};
+const prev=()=>{if(ov){ov=false;show();focus();return}if(k>0){k--;show();focus()}else if(si>0){si--;k=S[si].steps.length-1;render()}};
+toc.innerHTML=S.map((s,i)=>`<button data-i="${i}">${i+1}. ${s.t}</button>`).join('');
+toc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;si=+b.dataset.i;k=0;render()});
+document.getElementById('leg').innerHTML=[['celulă apoptotică',apopt(0,0,1)],['celulă dendritică plasmocitoidă',pdcI()],['limfocit T',tcellI()],['limfocit B',bcellI()],['plasmocit',plasmaI()],['macrofag',macI()],['hidroxiclorochină',hcq(0,0,3)],['interferon α',ifn(0,0,4)],['BAFF (BLyS)',baff(0,0,3)],['complex imun',icx(0,0,2.5)],['ADN',dnaf(0,0,2)],['ARN',rnaf(0,0,2)],['autoanticorp',yab(0,25,0,22,C.ic,6)],['trombocit',plt(0,0,3)]].map(([l,g])=>`<div><svg viewBox="-70 -70 140 140" aria-hidden="true">${g}</svg>${l}</div>`).join('');
+const tog=id=>{const p=document.getElementById(id);p.hidden=!p.hidden};
+document.getElementById('bNext').onclick=next;document.getElementById('bOver').addEventListener('click',e=>{e.stopPropagation();next()});document.getElementById('bPrev').onclick=prev;
+document.getElementById('bHome').onclick=()=>{si=0;k=0;render()};
+document.getElementById('bToc').onclick=()=>tog('pToc');document.getElementById('bLeg').onclick=()=>tog('pLeg');document.getElementById('bNotes').onclick=()=>tog('pNotes');
+document.getElementById('bFs').onclick=()=>{const el=document.documentElement;try{(document.fullscreenElement?document.exitFullscreen():el.requestFullscreen()).catch(()=>{})}catch(e){}};
+document.getElementById('stage').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();(matchMedia('(orientation:portrait) and (max-width:900px)').matches?(e.clientY-r.top<r.height*.3):(e.clientX-r.left<r.width*.3))?prev():next()});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}});
+const h=/^#scena-(\d+)$/.exec(location.hash);if(h){const n=+h[1]-1;if(n>=0&&n<S.length)si=n}
+const xp=document.getElementById('xp'),xpB=document.getElementById('xpB');
+const fillX=()=>{const sc=S[si];document.getElementById('xpT').textContent=`${sc.t} · pasul ${k+1} din ${sc.steps.length}`;xpB.replaceChildren(...[sc.steps[k].c,...EX[si][k].split('\n')].map((l,i)=>{const p=document.createElement('p');p.textContent=l;if(!i)p.style.fontWeight='700';return p}));xpB.scrollTop=0};
+const openX=v=>{xp.hidden=!v;if(v)fillX()};
+xp.addEventListener('click',e=>e.stopPropagation());
+document.getElementById('xbtn').addEventListener('click',e=>{e.stopPropagation();openX(true)});
+document.getElementById('xpX').onclick=()=>openX(false);
+document.getElementById('xpNext').onclick=()=>{next();if(ov)next();fillX()};
+document.getElementById('xpPrev').onclick=()=>{if(ov){ov=false;show();focus()}prev();fillX()};
+addEventListener('keydown',e=>{if(e.key==='Escape')openX(false);else if(!xp.hidden)setTimeout(fillX,0)});
+render();
+}
+</script>
+</body>
+</html>
